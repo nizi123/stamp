@@ -90,6 +90,9 @@ body.holding .day:not(:disabled):hover,body.holding .day:not(:disabled):focus-vi
 .tool[aria-pressed=true] svg{transform:translateY(-20px) rotate(-10deg);filter:drop-shadow(0 16px 6px var(--shadow))}
 .tool[aria-pressed=true] .pad{opacity:.55}
 .tool:disabled{opacity:.45}
+.tool.full svg{filter:grayscale(1)}
+.tool.full span::after{content:" 끝";color:var(--sun)}
+.adds button:disabled{opacity:.4;cursor:default}
 .tool:focus-visible{outline:2px solid var(--ink);border-radius:14px}
 .fly{position:fixed;z-index:30;width:72px;height:84px;margin:-84px 0 0 -36px;pointer-events:none;animation:press .62s ease-in-out forwards}
 @keyframes press{0%{transform:translateY(-110px) rotate(-12deg);opacity:0}25%{opacity:1}42%{transform:translateY(0) rotate(0) scaleY(.9)}55%{transform:translateY(0) rotate(0) scaleY(.95)}100%{transform:translateY(-130px) rotate(8deg);opacity:0}}
@@ -228,23 +231,31 @@ function render(){
   if(openD)renderSheet();
 }
 function renderTray(){
-  $('tools').innerHTML=T.map(t=>`<button class="tool" type="button" data-k="${t.k}" aria-pressed="${hold===t.k}" style="color:var(--c-${t.k})" ${ready?'':'disabled'}><i class="pad"></i>${tool(t.k)}<span style="color:var(--ink)">${t.n}</span></button>`).join('');
+  const ym=monthKey();
+  if(hold&&full(hold,ym))hold=null;
+  $('tools').innerHTML=T.map(t=>`<button class="tool${full(t.k,ym)?' full':''}" type="button" data-k="${t.k}" aria-pressed="${hold===t.k}" style="color:var(--c-${t.k})" ${ready&&!full(t.k,ym)?'':'disabled'} aria-label="${t.n}${full(t.k,ym)?', 이번 달 다 씀':''}"><i class="pad"></i>${tool(t.k)}<span style="color:var(--ink)">${t.n}</span></button>`).join('');
   document.body.classList.toggle('holding',!!hold);
   if(hold)document.body.style.setProperty('--hold',`var(--c-${hold})`);
   $('hint').innerHTML=!ready?'불러오는 중이에요…':hold?`<span><b style="color:var(--c-${hold})">${TM[hold].n}</b> 도장을 들었어요. 날짜를 꾹!</span><button type="button" id="drop">내려놓기</button>`:'도장을 집어 들고 날짜를 눌러 찍어요';
 }
-function pick(k){hold=hold===k?null:k;renderTray();try{navigator.vibrate?.(8)}catch(e){}}
+const used=(k,ym)=>items.filter(i=>i.t===k&&i.d.slice(0,7)===ym).length;
+const full=(k,ym)=>used(k,ym)>=TM[k].lim;
+const josa=w=>(w.charCodeAt(w.length-1)-0xAC00)%28?'은':'는';
+const fullMsg=(k,ym)=>`${TM[k].n}${josa(TM[k].n)} ${Number(ym.slice(5))}월 ${TM[k].lim}번을 다 썼어요`;
+function pick(k){if(hold!==k&&full(k,monthKey())){toast(fullMsg(k,monthKey()));return}hold=hold===k?null:k;renderTray();try{navigator.vibrate?.(8)}catch(e){}}
 
 function stamp(d,cell){
-  const k=hold,it={id:rid(),d,t:k,m:'',r:Math.round(Math.random()*24-12),at:Date.now()};
+  const k=hold;
   hold=null;
+  if(full(k,d.slice(0,7))){toast(fullMsg(k,d.slice(0,7)));renderTray();return}
+  const it={id:rid(),d,t:k,m:'',r:Math.round(Math.random()*24-12),at:Date.now()};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const commit=()=>{
     items.push(it);freshId=it.id;render();
     try{navigator.vibrate?.(20)}catch(e){}
     store.add(it).catch(()=>toast('저장하지 못했어요. 편집 권한을 확인해 주세요.'));
     const t=TM[k],c=items.filter(i=>i.t===k&&i.d.slice(0,7)===d.slice(0,7)).length;
-    toast(c>t.lim?`${t.n} ${c}번째! 이번 달 ${c-t.lim}번 넘었어요`:`${t.n} ${c}/${t.lim} 쾅!`,'메모 쓰기',()=>openDay(d,it.id));
+    toast(c>=t.lim?`${t.n} ${c}/${t.lim} 쾅! 이번 달은 이게 마지막이에요`:`${t.n} ${c}/${t.lim} 쾅!`,'메모 쓰기',()=>openDay(d,it.id));
   };
   if(reduce||!cell){commit();return}
   const r=cell.getBoundingClientRect(),f=document.createElement('div');
@@ -265,7 +276,7 @@ function renderSheet(){
   const keep={};document.querySelectorAll('#ents textarea').forEach(t=>keep[t.dataset.id]=t.value);
   $('ents').innerHTML=di.length?di.map(i=>`<div class="ent${i.id===focusId?' hi':''}" style="--hold:var(--c-${i.t})">${imp(i.t,i.r)}<div class="eh"><span style="color:var(--c-${i.t})">${TM[i.t].n} <small>${i.at?new Date(i.at).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+' 찍음':''}</small></span><button class="del" type="button" data-del="${esc(i.id)}">지우기</button></div><textarea id="m-${esc(i.id)}" data-id="${esc(i.id)}" maxlength="300" placeholder="${esc(TM[i.t].ph)}" aria-label="${TM[i.t].n} 메모"></textarea></div>`).join(''):'<p class="empty">아직 도장이 없어요.</p>';
   di.forEach(i=>{const t=$('m-'+i.id);if(t)t.value=i.id in keep?keep[i.id]:i.m});
-  $('adds').innerHTML=T.map(t=>`<button type="button" data-add="${t.k}">${imp(t.k)}${t.n}</button>`).join('');
+  $('adds').innerHTML=T.map(t=>{const f=full(t.k,d.slice(0,7));return `<button type="button" data-add="${t.k}" ${f?'disabled':''}>${imp(t.k)}${f?t.n+' 끝':t.n}</button>`}).join('');
 }
 function saveMemos(){
   document.querySelectorAll('#ents textarea').forEach(t=>{
@@ -304,6 +315,7 @@ $('sheet').onclick=e=>{
     toast(`${TM[it.t].n} 도장을 지웠어요`,'되돌리기',()=>{items.push(it);render();store.add(it).catch(()=>{})});
   }
   if(add&&ready){
+    if(full(add.dataset.add,openD.d.slice(0,7))){toast(fullMsg(add.dataset.add,openD.d.slice(0,7)));return}
     saveMemos();
     const it={id:rid(),d:openD.d,t:add.dataset.add,m:'',r:Math.round(Math.random()*24-12),at:Date.now()};
     items.push(it);openD.focusId=it.id;freshId=it.id;render();
