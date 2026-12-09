@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>꼭 지켜요</title>
+<title>꼭지켜요</title>
 <meta name="claude:search" content="네 가지 항목(배달·외식, 음주, 떡볶이, 택시)의 월별 횟수를 도장으로 기록하는 달력입니다. 화면 아래의 나무 도장을 집어 든 뒤 날짜를 눌러 찍고, 찍은 도장을 누르면 짧은 메모를 남길 수 있습니다. 이번 달 남은 횟수와 초과 여부가 위에 표시되는, 휴대폰에 맞춘 분홍빛 다이어리 모양의 습관 트래커입니다.">
 <meta name="theme-color" content="#ffdfe7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="꼭 지켜요">
+<meta name="apple-mobile-web-app-title" content="꼭지켜요">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -145,7 +145,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 
 <div class="app">
 <header class="top">
-<h1 id="ttl">꼭 지켜요<small id="sub">이번 달 약속, 같이 지켜요</small></h1>
+<h1 id="ttl">꼭지켜요<small id="sub">이번 달 약속, 같이 지켜요</small></h1>
 <button class="today" id="tdy" type="button">오늘</button>
 <button class="nav" id="prev" type="button" aria-label="이전 달">‹</button>
 <button class="nav" id="next" type="button" aria-label="다음 달">›</button>
@@ -166,7 +166,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 
 <div class="veil" id="veil"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="grab"></div><h3 id="sht"></h3><div id="ents"></div><p class="add">이 날에 도장 찍기</p><div class="adds" id="adds"></div><button class="done" id="done" type="button">완료</button></section>
-<div class="setup" id="setup" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-tteok"/></svg><h2>꼭 지켜요</h2><p>둘만 아는 주소로 달력을 하나 만들어요. 만든 뒤 그 주소를 태환이에게 보내면 같이 찍을 수 있어요.</p><button class="done" id="mk" type="button">새 달력 만들기</button><p style="margin-top:14px;font-size:14px">받은 주소가 있다면 그 주소로 열어 주세요.</p></div></div>
+<div class="setup" id="setup" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-tteok"/></svg><h2>꼭지켜요</h2><p>둘만 아는 주소로 달력을 하나 만들어요. 만든 뒤 그 주소를 태환이에게 보내면 같이 찍을 수 있어요.</p><button class="done" id="mk" type="button">새 달력 만들기</button><p style="margin-top:14px;font-size:14px">받은 주소가 있다면 그 주소로 열어 주세요.</p></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" type="button"></button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -356,7 +356,7 @@ let room='';
 function newRoom(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=new Uint32Array(24);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join('')}
 async function share(){
   const url=shareUrl();
-  try{if(navigator.share){await navigator.share({title:'꼭 지켜요',text:'우리 약속 달력, 꼭 지켜요',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.share){await navigator.share({title:'꼭지켜요',text:'우리 약속 달력, 꼭지켜요',url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('주소를 복사했어요. 태환이에게 보내 주세요!')}
   catch(e){toast('복사가 안 돼요. 주소창의 주소를 그대로 보내 주세요.')}
 }
