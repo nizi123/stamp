@@ -12,5 +12,14 @@ service cloud.firestore {
         && request.resource.data.r is number
         && request.resource.data.at is number;
     }
+    // Shared quit-smoking start date for the room: rooms/{room}/meta/quit
+    match /rooms/{room}/meta/{id} {
+      allow read: if room.size() >= 20;
+      allow create, update: if room.size() >= 20 && id == 'quit'
+        && request.resource.data.keys().hasOnly(['from', 'n', 'at'])
+        && request.resource.data.from is string && request.resource.data.from.size() == 10
+        && request.resource.data.n is number && request.resource.data.n >= 1 && request.resource.data.n < 100000
+        && request.resource.data.at is number;
+    }
   }
 }

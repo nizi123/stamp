@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>꼭지켜요</title>
 <meta name="claude:search" content="네 가지 항목(배달·외식, 음주, 떡볶이, 택시)의 월별 횟수를 도장으로 기록하는 달력입니다. 화면 아래의 나무 도장을 집어 든 뒤 날짜를 눌러 찍고, 찍은 도장을 누르면 짧은 메모를 남길 수 있습니다. 이번 달 남은 횟수와 초과 여부가 위에 표시되는, 휴대폰에 맞춘 분홍빛 다이어리 모양의 습관 트래커입니다.">
-<meta name="app-ver" content="2026120902">
+<meta name="app-ver" content="2026120903">
 <meta name="theme-color" content="#ffdfe7">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -145,6 +145,28 @@ body.holding .day:not(:disabled):hover,body.holding .day:not(:disabled):focus-vi
 .ent.hi{background:color-mix(in srgb,var(--hold,#e4572e) 8%,transparent);border-radius:14px;padding-inline:8px}
 .eh{display:flex;justify-content:space-between;align-items:center;gap:8px;font:400 17px Jua,sans-serif}
 .eh small{font:13px "Gowun Dodum",sans-serif;color:var(--mute)}
+.dday{cursor:pointer;width:100%;border:0;font:inherit;text-align:left}
+.dday:active{transform:translateY(2px);box-shadow:none}
+.qtop{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;align-items:center;color:var(--c-quit);padding:4px 0 14px}
+.qtop .imp{width:72px;height:72px;grid-row:span 2}
+.qtop b{font:400 40px/1 Jua,sans-serif;letter-spacing:-.02em}
+.qtop span{color:var(--mute);font-size:14px}
+.ms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.ms li{font:400 14px Jua,sans-serif;padding:5px 10px;border-radius:14px;border:1.5px solid var(--line);color:var(--mute)}
+.ms li.ok{background:var(--c-quit);border-color:var(--c-quit);color:var(--paper)}
+.ms li.nx{border-color:var(--c-quit);color:var(--c-quit)}
+.giveup{width:100%;min-height:50px;border:1.5px solid var(--sun);border-radius:16px;background:none;color:var(--sun);font:400 17px Jua,sans-serif}
+.cf{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:24px;background:rgba(30,10,20,.55)}
+.cf.on{display:grid}
+.cfb{width:min(340px,100%);background:var(--paper);border-radius:24px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:wob .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wob{0%{transform:scale(.7) rotate(-4deg);opacity:0}60%{transform:scale(1.04) rotate(2deg);opacity:1}100%{transform:none}}
+.cfb .imp{width:84px;height:84px;margin:0 auto 6px;color:var(--sun);--r:-8deg}
+.cft{margin:0;font:400 24px/1.25 Jua,sans-serif;text-wrap:balance}
+.sig{margin:6px 0 18px;color:var(--mute);font:400 16px Jua,sans-serif}
+.cfa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.cfa button{min-height:50px;border-radius:16px;font:400 17px Jua,sans-serif;border:0}
+#cfno{background:var(--ink);color:var(--paper)}
+#cfok{background:none;border:1.5px solid var(--sun);color:var(--sun)}
 .del{border:0;background:none;color:var(--sun);font:14px Jua,sans-serif;min-height:36px;padding:0 4px}
 textarea{width:100%;min-height:64px;resize:vertical;font:16px/1.45 "Gowun Dodum",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
 textarea:focus{outline:2px solid var(--ink);outline-offset:0}
@@ -172,7 +194,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 .setup .err{color:var(--sun);font-size:14px;margin:0;min-height:1.4em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(min-width:600px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.chip{grid-template-columns:minmax(0,1fr);justify-items:start}.chip .imp{grid-row:auto}.chip b{width:100%}}
-@media(prefers-reduced-motion:reduce){.fly{display:none}.imp.fresh{animation:none}.tool svg,.sheet,.toast,.yv,.yv.on{transition:none}}
+@media(prefers-reduced-motion:reduce){.cfb{animation:none}.fly{display:none}.imp.fresh{animation:none}.tool svg,.sheet,.toast,.yv,.yv.on{transition:none}}
 @media(max-width:380px){.dday{grid-template-columns:48px minmax(0,1fr)}.dday .imp{width:48px;height:48px}.dgoal{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.dgoal strong{display:inline}.dbar{margin:0;flex:1}}
 </style>
 </head>
@@ -197,7 +219,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 <button class="nav" id="next" type="button" aria-label="다음 달">›</button>
 </header>
 <p class="banner" id="banner" role="status"></p>
-<section class="dday" id="dday" aria-label="태환이 금연 디데이"><svg class="imp" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-quit"/></svg><div><span class="dl">태환이 금연<small>2026.11.25부터</small></span><b id="dnum"></b></div><div class="dgoal"><strong id="dgoal"></strong><span id="dleft"></span><i class="dbar"><i id="dfill"></i></i></div></section>
+<button class="dday" id="dday" type="button" aria-label="태환이 금연 디데이, 자세히 보기"><svg class="imp" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-quit"/></svg><span><span class="dl">태환이 금연<small id="dfrom"></small></span><b id="dnum"></b></span><span class="dgoal"><strong id="dgoal"></strong><span id="dleft"></span><i class="dbar"><i id="dfill"></i></i></span></button>
 <section class="chips" id="chips" aria-label="이번 달 남은 횟수"></section>
 <section class="cal" id="cal" aria-label="달력">
 <div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
@@ -213,6 +235,8 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 
 <section class="yv" id="yv" role="dialog" aria-modal="true" aria-labelledby="yvt"><div class="yvin"><div class="yvh"><h2 id="yvt"></h2><button class="nav" id="yprev" type="button" aria-label="이전 해">‹</button><button class="nav" id="ynext" type="button" aria-label="다음 해">›</button><button class="today" id="yclose" type="button">닫기</button></div><div class="ytot" id="ytot"></div><div class="months" id="months"></div></div></section>
 <div class="veil" id="veil"></div>
+<section class="sheet" id="qsheet" role="dialog" aria-modal="true" aria-labelledby="qst"><div class="grab"></div><h3 id="qst">태환이 금연</h3><div class="qtop"><svg class="imp" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-quit"/></svg><b id="qdays"></b><span id="qmeta"></span></div><ul class="ms" id="qms"></ul><button class="giveup" id="giveup" type="button">금연 포기</button><button class="done" id="qclose" type="button">닫기</button></section>
+<div class="cf" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cft"><div class="cfb"><svg class="imp" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-quit"/></svg><p class="cft" id="cft">정말정말정말 포기하꺼야?</p><p class="sig">-쥐야무야-</p><div class="cfa"><button id="cfno" type="button">아니, 계속할래</button><button id="cfok" type="button">OK</button></div></div></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="grab"></div><h3 id="sht"></h3><div id="ents"></div><p class="add">이 날에 도장 찍기</p><div class="adds" id="adds"></div><button class="done" id="done" type="button">완료</button></section>
 <div class="setup" id="setup" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-tteok"/></svg><h2>꼭지켜요</h2><p>이미 쓰던 달력이 있다면, 그 달력 주소를 붙여 넣어 주세요.</p><form id="join"><input id="code" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="달력 주소 붙여넣기" aria-label="달력 주소"><button class="done" type="submit">내 달력 열기</button><p class="err" id="cerr" role="alert"></p></form><p class="or">처음 쓰는 거라면</p><button class="done ghost" id="mk" type="button">새 달력 만들기</button><p style="margin-top:12px;font-size:14px">만든 뒤 주소를 태환이에게 보내면 같이 찍을 수 있어요.</p></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" type="button"></button></div>
@@ -343,18 +367,42 @@ function toast(msg,btn='',fn=null){
   $('tmsg').textContent=msg;$('tbtn').textContent=btn;$('tbtn').onclick=()=>{$('toast').classList.remove('on');fn&&fn()};
   $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),btn?4500:2600);
 }
-const QUIT='2026-11-25';
+let quit={from:'2026-11-25',n:1},quitRef=null;
+const QK='stamp-quit';
+const cleanQuit=o=>o&&/^\d{4}-\d{2}-\d{2}$/.test(String(o.from))?{from:String(o.from),n:Math.max(1,Math.floor(Number(o.n)||1))}:null;
+const quitDays=()=>{const [y,m,d]=quit.from.split('-').map(Number);return Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(y,m-1,d))/864e5)+1};
 const MS=[7,14,30,50,100,150,200,300,365,500,730,1000,1095,1460,1500,1825,2000,2500,3000,3650];
 const msl=n=>n%365===0?(n/365)+'년':n+'일';
 function renderDday(){
-  const [y,m,d]=QUIT.split('-').map(Number);
-  const days=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(y,m-1,d))/864e5)+1;
+  const days=quitDays();
+  $('dfrom').textContent=quit.from.replace(/-/g,'.')+'부터'+(quit.n>1?' · '+quit.n+'번째 도전':'');
+  if(qOpen)renderQuit();
   if(days<1){$('dnum').textContent='D-'+(1-days);$('dgoal').textContent='곧 시작';$('dleft').textContent='';$('dfill').style.width='0%';return}
   $('dnum').textContent=days.toLocaleString('ko-KR')+'일째';
   const nx=MS.find(n=>n>=days)||Math.ceil((days+1)/1000)*1000,pv=[0,...MS].filter(n=>n<nx).pop();
   $('dgoal').textContent=nx===days?msl(nx)+' 달성!':msl(nx)+'까지';
   $('dleft').textContent=nx===days?'':(nx-days)+'일 남음';
   $('dfill').style.width=(nx===days?100:Math.round((days-pv)/(nx-pv)*100))+'%';
+}
+let qOpen=false;
+function renderQuit(){
+  const days=quitDays();
+  $('qdays').textContent=days<1?'D-'+(1-days):days.toLocaleString('ko-KR')+'일째';
+  $('qmeta').textContent=quit.from.replace(/-/g,'.')+'부터 · '+quit.n+'번째 도전';
+  const nx=MS.find(n=>n>days);
+  $('qms').innerHTML=MS.slice(0,9).map(n=>`<li class="${n<=days?'ok':n===nx?'nx':''}">${msl(n)}</li>`).join('');
+}
+function openQuit(){qOpen=true;renderQuit();$('veil').classList.add('on');$('qsheet').classList.add('on')}
+function closeQuit(){qOpen=false;$('qsheet').classList.remove('on');if(!openD)$('veil').classList.remove('on')}
+function openCf(){$('cf').classList.add('on');setTimeout(()=>$('cfno').focus(),50)}
+function closeCf(){$('cf').classList.remove('on')}
+function giveUp(){
+  const prev={...quit},next={from:TODAY,n:quit.n+1};
+  quit=next;closeCf();closeQuit();render();
+  const t=Date.now();
+  if(quitRef)Promise.resolve(quitRef.set({from:next.from,n:next.n,at:t})).catch(()=>{quit=prev;render();toast('저장하지 못했어요. 인터넷 연결을 확인해 주세요.')});
+  else lsSet(QK,JSON.stringify(next));
+  toast(`다시 1일째부터! ${next.n}번째 도전, 이번엔 진짜 화이팅`);
 }
 let yearOpen=false,yv=now.getFullYear();
 function renderYear(){
@@ -399,7 +447,7 @@ $('months').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;view={
 }
 const VER=(document.querySelector('meta[name=app-ver]')||{}).content||'';
 async function checkUpdate(){
-  if(openD||hold||yearOpen)return;
+  if(openD||hold||yearOpen||qOpen)return;
   try{
     const t=await (await fetch(location.pathname+'?ver-check='+Date.now(),{cache:'no-store'})).text();
     const m=t.match(/<meta name="app-ver" content="([^"]+)"/);
@@ -419,8 +467,11 @@ $('tools').onclick=e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.
 $('hint').onclick=e=>{if(e.target.id==='drop'){hold=null;renderTray()}};
 $('grid').onclick=e=>{const c=e.target.closest('[data-d]');if(!c)return;hold&&ready?stamp(c.dataset.d,c):openDay(c.dataset.d)};
 $('log').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openDay(b.dataset.d,b.dataset.id)};
-$('veil').onclick=closeSheet;$('done').onclick=closeSheet;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(yearOpen)closeYear();else if(openD)closeSheet();else if(hold){hold=null;renderTray()}}});
+$('dday').onclick=openQuit;$('qclose').onclick=closeQuit;$('giveup').onclick=openCf;
+$('cfno').onclick=closeCf;$('cfok').onclick=giveUp;
+$('cf').onclick=e=>{if(e.target.id==='cf')closeCf()};
+$('veil').onclick=()=>{if(qOpen)closeQuit();else closeSheet()};$('done').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('cf').classList.contains('on'))closeCf();else if(qOpen)closeQuit();else if(yearOpen)closeYear();else if(openD)closeSheet();else if(hold){hold=null;renderTray()}}});
 $('sheet').onclick=e=>{
   const del=e.target.closest('[data-del]'),add=e.target.closest('[data-add]');
   if(del){
@@ -482,11 +533,14 @@ function boot(){
   $('setup').hidden=true;
   if(location.search!=='?r='+room||location.hash)history.replaceState(null,'',location.pathname+'?r='+room);
   lsSet(RK,room);
-  if(!window.FB_CONFIG||!window.firebase){store=localStore();ready=true;banner('저장 서버가 아직 연결되지 않아 이 기기에만 저장돼요.');render();return}
+  if(!window.FB_CONFIG||!window.firebase){try{quit=cleanQuit(JSON.parse(lsGet(QK)))||quit}catch(e){}store=localStore();ready=true;banner('저장 서버가 아직 연결되지 않아 이 기기에만 저장돼요.');render();return}
   const app=firebase.apps.length?firebase.app():firebase.initializeApp(window.FB_CONFIG);
   const fs=firebase.firestore(app);
   fs.enablePersistence({synchronizeTabs:true}).catch(()=>{});
-  store=dbStore(fs.collection('rooms').doc(room).collection('stamps'));
+  const rd=fs.collection('rooms').doc(room);
+  store=dbStore(rd.collection('stamps'));
+  quitRef=rd.collection('meta').doc('quit');
+  quitRef.onSnapshot(s=>{const q=s.exists?cleanQuit(s.data()):null;if(q){quit=q;render()}},()=>{});
 }
 render();
 {
