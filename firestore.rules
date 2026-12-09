@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 주소의 # 뒤 방 코드(20자 이상)를 아는 사람만 그 방의 도장을 읽고 쓸 수 있어요.
+    match /rooms/{room}/stamps/{id} {
+      allow read, delete: if room.size() >= 20;
+      allow create, update: if room.size() >= 20
+        && request.resource.data.keys().hasOnly(['d', 't', 'm', 'r', 'at'])
+        && request.resource.data.d is string && request.resource.data.d.size() == 10
+        && request.resource.data.t in ['eat', 'drink', 'tteok', 'taxi']
+        && request.resource.data.m is string && request.resource.data.m.size() <= 300
+        && request.resource.data.r is number
+        && request.resource.data.at is number;
+    }
+  }
+}

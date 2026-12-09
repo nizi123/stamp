@@ -1,0 +1,9 @@
+{
+  "name": "도장 달력",
+  "short_name": "도장 달력",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffdfe7",
+  "theme_color": "#ffdfe7",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
