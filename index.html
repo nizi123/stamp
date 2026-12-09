@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>꼭지켜요</title>
 <meta name="claude:search" content="네 가지 항목(배달·외식, 음주, 떡볶이, 택시)의 월별 횟수를 도장으로 기록하는 달력입니다. 화면 아래의 나무 도장을 집어 든 뒤 날짜를 눌러 찍고, 찍은 도장을 누르면 짧은 메모를 남길 수 있습니다. 이번 달 남은 횟수와 초과 여부가 위에 표시되는, 휴대폰에 맞춘 분홍빛 다이어리 모양의 습관 트래커입니다.">
-<meta name="app-ver" content="2026120903">
+<meta name="app-ver" content="2026120904">
 <meta name="theme-color" content="#ffdfe7">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -167,6 +167,20 @@ body.holding .day:not(:disabled):hover,body.holding .day:not(:disabled):focus-vi
 .cfa button{min-height:50px;border-radius:16px;font:400 17px Jua,sans-serif;border:0}
 #cfno{background:var(--ink);color:var(--paper)}
 #cfok{background:none;border:1.5px solid var(--sun);color:var(--sun)}
+.dday.rest{color:var(--mute)}
+.dday.rest .imp{filter:grayscale(1);opacity:.6}
+.dday.rest .dbar{display:none}
+.dday.rest .dgoal strong{display:inline-block;margin-top:2px;padding:6px 12px;border-radius:16px;background:var(--c-quit);color:var(--paper)}
+.qtop.rest{color:var(--mute)}
+.qtop.rest .imp{filter:grayscale(1);opacity:.6}
+.ms[hidden]{display:none}
+.giveup.again{border:0;background:var(--c-quit);color:var(--paper)}
+.cheer .imp{color:var(--c-quit);--r:6deg}
+.hearts{display:block;font:400 30px/1.2 Jua,sans-serif;color:var(--c-tteok);letter-spacing:4px;margin-top:4px}
+.hearts span{display:inline-block;animation:beat 1s ease-in-out infinite}
+.hearts span:nth-child(2){animation-delay:.15s}
+@keyframes beat{0%,100%{transform:scale(1)}40%{transform:scale(1.3)}}
+#chok{grid-column:1/-1;background:var(--c-quit);color:var(--paper)}
 .del{border:0;background:none;color:var(--sun);font:14px Jua,sans-serif;min-height:36px;padding:0 4px}
 textarea{width:100%;min-height:64px;resize:vertical;font:16px/1.45 "Gowun Dodum",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
 textarea:focus{outline:2px solid var(--ink);outline-offset:0}
@@ -194,7 +208,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 .setup .err{color:var(--sun);font-size:14px;margin:0;min-height:1.4em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(min-width:600px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.chip{grid-template-columns:minmax(0,1fr);justify-items:start}.chip .imp{grid-row:auto}.chip b{width:100%}}
-@media(prefers-reduced-motion:reduce){.cfb{animation:none}.fly{display:none}.imp.fresh{animation:none}.tool svg,.sheet,.toast,.yv,.yv.on{transition:none}}
+@media(prefers-reduced-motion:reduce){.cfb,.hearts span{animation:none}.fly{display:none}.imp.fresh{animation:none}.tool svg,.sheet,.toast,.yv,.yv.on{transition:none}}
 @media(max-width:380px){.dday{grid-template-columns:48px minmax(0,1fr)}.dday .imp{width:48px;height:48px}.dgoal{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.dgoal strong{display:inline}.dbar{margin:0;flex:1}}
 </style>
 </head>
@@ -235,7 +249,8 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 
 <section class="yv" id="yv" role="dialog" aria-modal="true" aria-labelledby="yvt"><div class="yvin"><div class="yvh"><h2 id="yvt"></h2><button class="nav" id="yprev" type="button" aria-label="이전 해">‹</button><button class="nav" id="ynext" type="button" aria-label="다음 해">›</button><button class="today" id="yclose" type="button">닫기</button></div><div class="ytot" id="ytot"></div><div class="months" id="months"></div></div></section>
 <div class="veil" id="veil"></div>
-<section class="sheet" id="qsheet" role="dialog" aria-modal="true" aria-labelledby="qst"><div class="grab"></div><h3 id="qst">태환이 금연</h3><div class="qtop"><svg class="imp" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-quit"/></svg><b id="qdays"></b><span id="qmeta"></span></div><ul class="ms" id="qms"></ul><button class="giveup" id="giveup" type="button">금연 포기</button><button class="done" id="qclose" type="button">닫기</button></section>
+<section class="sheet" id="qsheet" role="dialog" aria-modal="true" aria-labelledby="qst"><div class="grab"></div><h3 id="qst">태환이 금연</h3><div class="qtop" id="qtop"><svg class="imp" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-quit"/></svg><b id="qdays"></b><span id="qmeta"></span></div><ul class="ms" id="qms"></ul><button class="giveup" id="giveup" type="button">금연 포기</button><button class="done" id="qclose" type="button">닫기</button></section>
+<div class="cf cheer" id="cheer" role="alertdialog" aria-modal="true" aria-labelledby="cht"><div class="cfb"><svg class="imp" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-quit"/></svg><p class="cft" id="cht">허얼 정말??<br>태쥐를 응원해요<span class="hearts" aria-label="하트 두 개"><span>♥</span><span>♥</span> !!!</span></p><p class="sig" id="chsub"></p><div class="cfa"><button id="chok" type="button">화이팅!</button></div></div></div>
 <div class="cf" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cft"><div class="cfb"><svg class="imp" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-quit"/></svg><p class="cft" id="cft">정말정말정말 포기하꺼야?</p><p class="sig">-쥐야무야-</p><div class="cfa"><button id="cfno" type="button">아니, 계속할래</button><button id="cfok" type="button">OK</button></div></div></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="grab"></div><h3 id="sht"></h3><div id="ents"></div><p class="add">이 날에 도장 찍기</p><div class="adds" id="adds"></div><button class="done" id="done" type="button">완료</button></section>
 <div class="setup" id="setup" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-tteok"/></svg><h2>꼭지켜요</h2><p>이미 쓰던 달력이 있다면, 그 달력 주소를 붙여 넣어 주세요.</p><form id="join"><input id="code" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="달력 주소 붙여넣기" aria-label="달력 주소"><button class="done" type="submit">내 달력 열기</button><p class="err" id="cerr" role="alert"></p></form><p class="or">처음 쓰는 거라면</p><button class="done ghost" id="mk" type="button">새 달력 만들기</button><p style="margin-top:12px;font-size:14px">만든 뒤 주소를 태환이에게 보내면 같이 찍을 수 있어요.</p></div></div>
@@ -367,16 +382,25 @@ function toast(msg,btn='',fn=null){
   $('tmsg').textContent=msg;$('tbtn').textContent=btn;$('tbtn').onclick=()=>{$('toast').classList.remove('on');fn&&fn()};
   $('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),btn?4500:2600);
 }
-let quit={from:'2026-11-25',n:1},quitRef=null;
+let quit={from:'2026-11-25',n:1,p:false,ps:''},quitRef=null;
 const QK='stamp-quit';
-const cleanQuit=o=>o&&/^\d{4}-\d{2}-\d{2}$/.test(String(o.from))?{from:String(o.from),n:Math.max(1,Math.floor(Number(o.n)||1))}:null;
+const DRE=/^\d{4}-\d{2}-\d{2}$/;
+const cleanQuit=o=>o&&DRE.test(String(o.from))?{from:String(o.from),n:Math.max(1,Math.floor(Number(o.n)||1)),p:o.p===true,ps:DRE.test(String(o.ps||''))?String(o.ps):''}:null;
+const dotd=d=>d.replace(/-/g,'.');
 const quitDays=()=>{const [y,m,d]=quit.from.split('-').map(Number);return Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(y,m-1,d))/864e5)+1};
 const MS=[7,14,30,50,100,150,200,300,365,500,730,1000,1095,1460,1500,1825,2000,2500,3000,3650];
 const msl=n=>n%365===0?(n/365)+'년':n+'일';
 function renderDday(){
-  const days=quitDays();
-  $('dfrom').textContent=quit.from.replace(/-/g,'.')+'부터'+(quit.n>1?' · '+quit.n+'번째 도전':'');
   if(qOpen)renderQuit();
+  $('dday').classList.toggle('rest',quit.p);
+  if(quit.p){
+    $('dnum').textContent='금연 휴식중';
+    $('dfrom').textContent=(quit.ps?dotd(quit.ps)+'부터 쉬는 중':'쉬는 중');
+    $('dgoal').textContent='다시 도전';$('dleft').textContent='';
+    return;
+  }
+  const days=quitDays();
+  $('dfrom').textContent=dotd(quit.from)+'부터'+(quit.n>1?' · '+quit.n+'번째 도전':'');
   if(days<1){$('dnum').textContent='D-'+(1-days);$('dgoal').textContent='곧 시작';$('dleft').textContent='';$('dfill').style.width='0%';return}
   $('dnum').textContent=days.toLocaleString('ko-KR')+'일째';
   const nx=MS.find(n=>n>=days)||Math.ceil((days+1)/1000)*1000,pv=[0,...MS].filter(n=>n<nx).pop();
@@ -386,9 +410,18 @@ function renderDday(){
 }
 let qOpen=false;
 function renderQuit(){
+  $('qtop').classList.toggle('rest',quit.p);
+  $('giveup').classList.toggle('again',quit.p);
+  $('giveup').textContent=quit.p?'다시 도전':'금연 포기';
+  $('qms').hidden=quit.p;
+  if(quit.p){
+    $('qdays').textContent='금연 휴식중';
+    $('qmeta').textContent=(quit.ps?dotd(quit.ps)+'부터 쉬는 중 · ':'')+'지금까지 '+quit.n+'번 도전';
+    return;
+  }
   const days=quitDays();
   $('qdays').textContent=days<1?'D-'+(1-days):days.toLocaleString('ko-KR')+'일째';
-  $('qmeta').textContent=quit.from.replace(/-/g,'.')+'부터 · '+quit.n+'번째 도전';
+  $('qmeta').textContent=dotd(quit.from)+'부터 · '+quit.n+'번째 도전';
   const nx=MS.find(n=>n>days);
   $('qms').innerHTML=MS.slice(0,9).map(n=>`<li class="${n<=days?'ok':n===nx?'nx':''}">${msl(n)}</li>`).join('');
 }
@@ -396,13 +429,23 @@ function openQuit(){qOpen=true;renderQuit();$('veil').classList.add('on');$('qsh
 function closeQuit(){qOpen=false;$('qsheet').classList.remove('on');if(!openD)$('veil').classList.remove('on')}
 function openCf(){$('cf').classList.add('on');setTimeout(()=>$('cfno').focus(),50)}
 function closeCf(){$('cf').classList.remove('on')}
-function giveUp(){
-  const prev={...quit},next={from:TODAY,n:quit.n+1};
-  quit=next;closeCf();closeQuit();render();
-  const t=Date.now();
-  if(quitRef)Promise.resolve(quitRef.set({from:next.from,n:next.n,at:t})).catch(()=>{quit=prev;render();toast('저장하지 못했어요. 인터넷 연결을 확인해 주세요.')});
+function saveQuit(next,prev){
+  quit=next;render();
+  if(quitRef)Promise.resolve(quitRef.set({from:next.from,n:next.n,p:next.p,ps:next.ps,at:Date.now()})).catch(()=>{quit=prev;render();toast('저장하지 못했어요. 인터넷 연결을 확인해 주세요.')});
   else lsSet(QK,JSON.stringify(next));
-  toast(`다시 1일째부터! ${next.n}번째 도전, 이번엔 진짜 화이팅`);
+}
+function giveUp(){
+  const prev={...quit};
+  closeCf();closeQuit();
+  saveQuit({...quit,p:true,ps:TODAY},prev);
+  toast('금연 휴식중으로 바뀌었어요. 다시 도전은 언제든!');
+}
+function restart(){
+  const prev={...quit},next={from:TODAY,n:quit.n+1,p:false,ps:''};
+  closeQuit();clearTimeout(toastT);$('toast').classList.remove('on');
+  saveQuit(next,prev);
+  $('chsub').textContent=dotd(TODAY)+'부터 다시 1일째 · '+next.n+'번째 도전';
+  $('cheer').classList.add('on');setTimeout(()=>$('chok').focus(),50);
 }
 let yearOpen=false,yv=now.getFullYear();
 function renderYear(){
@@ -467,11 +510,13 @@ $('tools').onclick=e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.
 $('hint').onclick=e=>{if(e.target.id==='drop'){hold=null;renderTray()}};
 $('grid').onclick=e=>{const c=e.target.closest('[data-d]');if(!c)return;hold&&ready?stamp(c.dataset.d,c):openDay(c.dataset.d)};
 $('log').onclick=e=>{const b=e.target.closest('[data-d]');if(b)openDay(b.dataset.d,b.dataset.id)};
-$('dday').onclick=openQuit;$('qclose').onclick=closeQuit;$('giveup').onclick=openCf;
+$('dday').onclick=openQuit;$('qclose').onclick=closeQuit;$('giveup').onclick=()=>quit.p?restart():openCf();
+$('chok').onclick=()=>$('cheer').classList.remove('on');
+$('cheer').onclick=e=>{if(e.target.id==='cheer')$('cheer').classList.remove('on')};
 $('cfno').onclick=closeCf;$('cfok').onclick=giveUp;
 $('cf').onclick=e=>{if(e.target.id==='cf')closeCf()};
 $('veil').onclick=()=>{if(qOpen)closeQuit();else closeSheet()};$('done').onclick=closeSheet;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('cf').classList.contains('on'))closeCf();else if(qOpen)closeQuit();else if(yearOpen)closeYear();else if(openD)closeSheet();else if(hold){hold=null;renderTray()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('cheer').classList.contains('on'))$('cheer').classList.remove('on');else if($('cf').classList.contains('on'))closeCf();else if(qOpen)closeQuit();else if(yearOpen)closeYear();else if(openD)closeSheet();else if(hold){hold=null;renderTray()}}});
 $('sheet').onclick=e=>{
   const del=e.target.closest('[data-del]'),add=e.target.closest('[data-add]');
   if(del){
