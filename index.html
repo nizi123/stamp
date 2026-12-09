@@ -6,7 +6,6 @@
 <title>꼭지켜요</title>
 <meta name="claude:search" content="네 가지 항목(배달·외식, 음주, 떡볶이, 택시)의 월별 횟수를 도장으로 기록하는 달력입니다. 화면 아래의 나무 도장을 집어 든 뒤 날짜를 눌러 찍고, 찍은 도장을 누르면 짧은 메모를 남길 수 있습니다. 이번 달 남은 횟수와 초과 여부가 위에 표시되는, 휴대폰에 맞춘 분홍빛 다이어리 모양의 습관 트래커입니다.">
 <meta name="theme-color" content="#ffdfe7">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -126,6 +125,12 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 .setup svg{width:120px;height:120px;color:var(--c-tteok)}
 .setup h2{font:400 32px/1.1 Jua,sans-serif;margin:12px 0 8px}
 .setup p{color:var(--mute);margin:0 0 20px}
+.setup form{display:grid;gap:8px;margin:0 0 22px}
+.setup input{width:100%;min-height:50px;font:16px "Gowun Dodum",sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+.setup input:focus{outline:2px solid var(--ink)}
+.setup .or{font:400 15px Jua,sans-serif;color:var(--mute);margin:0 0 8px}
+.setup .ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.setup .err{color:var(--sun);font-size:14px;margin:0;min-height:1.4em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(min-width:600px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.chip{grid-template-columns:minmax(0,1fr);justify-items:start}.chip .imp{grid-row:auto}.chip b{width:100%}}
 @media(prefers-reduced-motion:reduce){.fly{display:none}.imp.fresh{animation:none}.tool svg,.sheet,.toast{transition:none}}
@@ -166,7 +171,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 
 <div class="veil" id="veil"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="grab"></div><h3 id="sht"></h3><div id="ents"></div><p class="add">이 날에 도장 찍기</p><div class="adds" id="adds"></div><button class="done" id="done" type="button">완료</button></section>
-<div class="setup" id="setup" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-tteok"/></svg><h2>꼭지켜요</h2><p>둘만 아는 주소로 달력을 하나 만들어요. 만든 뒤 그 주소를 태환이에게 보내면 같이 찍을 수 있어요.</p><button class="done" id="mk" type="button">새 달력 만들기</button><p style="margin-top:14px;font-size:14px">받은 주소가 있다면 그 주소로 열어 주세요.</p></div></div>
+<div class="setup" id="setup" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-tteok"/></svg><h2>꼭지켜요</h2><p>이미 쓰던 달력이 있다면, 그 달력 주소를 붙여 넣어 주세요.</p><form id="join"><input id="code" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="달력 주소 붙여넣기" aria-label="달력 주소"><button class="done" type="submit">내 달력 열기</button><p class="err" id="cerr" role="alert"></p></form><p class="or">처음 쓰는 거라면</p><button class="done ghost" id="mk" type="button">새 달력 만들기</button><p style="margin-top:12px;font-size:14px">만든 뒤 주소를 태환이에게 보내면 같이 찍을 수 있어요.</p></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" type="button"></button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -351,7 +356,8 @@ function dbStore(col){
 const RK='stamp-room',ROOM_RE=/^[A-Za-z0-9]{20,40}$/;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const shareUrl=()=>location.href.split('#')[0]+'#'+room;
+const shareUrl=()=>location.origin+location.pathname+'?r='+room;
+const findRoom=t=>{t=String(t||'').trim();const m=t.match(/[?&#]r=([A-Za-z0-9]{20,40})/)||t.match(/#([A-Za-z0-9]{20,40})(?![A-Za-z0-9])/)||t.match(/^([A-Za-z0-9]{20,40})$/);return m?m[1]:''};
 let room='';
 function newRoom(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=new Uint32Array(24);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join('')}
 async function share(){
@@ -363,7 +369,7 @@ async function share(){
 $('share').onclick=share;
 function boot(){
   $('setup').hidden=true;
-  if(location.hash.slice(1)!==room)history.replaceState(null,'','#'+room);
+  if(new URLSearchParams(location.search).get('r')!==room||location.hash)history.replaceState(null,'',location.pathname+'?r='+room);
   lsSet(RK,room);
   if(!window.FB_CONFIG||!window.firebase){store=localStore();ready=true;banner('저장 서버가 아직 연결되지 않아 이 기기에만 저장돼요.');render();return}
   const app=firebase.apps.length?firebase.app():firebase.initializeApp(window.FB_CONFIG);
@@ -373,15 +379,16 @@ function boot(){
 }
 render();
 {
-  const h=location.hash.slice(1),saved=lsGet(RK);
-  room=ROOM_RE.test(h)?h:ROOM_RE.test(saved||'')?saved:'';
+  const saved=lsGet(RK);
+  room=findRoom(location.search)||findRoom(location.hash)||(ROOM_RE.test(saved||'')?saved:'');
   if(room)boot();
   else{
     $('setup').hidden=false;
+    $('join').onsubmit=e=>{e.preventDefault();const r=findRoom($('code').value);if(!r){$('cerr').textContent='주소에서 달력 코드를 찾지 못했어요. 받은 주소 전체를 붙여 넣어 주세요.';return}room=r;boot();toast('내 달력을 열었어요!')};
     $('mk').onclick=()=>{room=newRoom();boot();setTimeout(()=>toast('달력을 만들었어요!','주소 보내기',share),400)};
   }
 }
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ROOM_RE.test(h)&&h!==room){lsSet(RK,h);location.reload()}});
+window.addEventListener('hashchange',()=>{const h=findRoom(location.hash);if(h&&h!==room){lsSet(RK,h);location.replace(location.pathname+'?r='+h)}});
 }
 </script>
 </body>

@@ -1,9 +1,0 @@
-{
-  "name": "꼭지켜요",
-  "short_name": "꼭지켜요",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#ffdfe7",
-  "theme_color": "#ffdfe7",
-  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
-}
