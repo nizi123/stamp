@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>꼭지켜요</title>
 <meta name="claude:search" content="네 가지 항목(배달·외식, 음주, 떡볶이, 택시)의 월별 횟수를 도장으로 기록하는 달력입니다. 화면 아래의 나무 도장을 집어 든 뒤 날짜를 눌러 찍고, 찍은 도장을 누르면 짧은 메모를 남길 수 있습니다. 이번 달 남은 횟수와 초과 여부가 위에 표시되는, 휴대폰에 맞춘 분홍빛 다이어리 모양의 습관 트래커입니다.">
-<meta name="app-ver" content="2026120901">
+<meta name="app-ver" content="2026120902">
 <meta name="theme-color" content="#ffdfe7">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -23,7 +23,7 @@
    LAYOUT phone: title, promise chips 2x2, calendar, log; stamp tray fixed at the bottom */
 :root{color-scheme:light dark;--bg:light-dark(#ffdfe7,#1c1320);--paper:light-dark(#ffffff,#2a1f2e);--ink:light-dark(#3a2030,#f7e8ef);--mute:light-dark(#8f6a7b,#bba3b0);--line:light-dark(#f4d6de,#3d2d42);--sun:light-dark(#e2405a,#ff7d92);--sat:light-dark(#3d6fd6,#8fb0ff);--c-eat:light-dark(#e4572e,#ff8058);--c-drink:light-dark(#2f6fdb,#7aa3ff);--c-tteok:light-dark(#d42a6a,#ff6c9d);--c-taxi:light-dark(#d98a00,#ffc23d);--c-quit:light-dark(#178a62,#4fd6a2);--wood:#c98a55;--wood2:#a8683a;--shadow:light-dark(rgba(90,30,55,.14),rgba(0,0,0,.45))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html,body{margin:0}
 html{touch-action:manipulation}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
@@ -386,6 +386,17 @@ function shift(n){view.m+=n;if(view.m<0){view.m=11;view.y--}if(view.m>11){view.m
 $('yr').onclick=openYear;$('yclose').onclick=closeYear;
 $('yprev').onclick=()=>{yv--;renderYear()};$('ynext').onclick=()=>{yv++;renderYear()};
 $('months').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;view={y:yv,m:Number(b.dataset.m)};closeYear();render();scrollTo(0,0)};
+{
+  let lastTap=0;
+  document.addEventListener('touchend',e=>{
+    if(e.touches.length||e.changedTouches.length!==1)return;
+    const t=Date.now(),quick=t-lastTap<350;lastTap=t;
+    if(!quick||e.target.closest('input,textarea,select'))return;
+    e.preventDefault();
+    const b=e.target.closest('button,a,[data-d],[data-k],[data-m]');
+    if(b&&!b.disabled)b.click();
+  },{passive:false});
+}
 const VER=(document.querySelector('meta[name=app-ver]')||{}).content||'';
 async function checkUpdate(){
   if(openD||hold||yearOpen)return;
