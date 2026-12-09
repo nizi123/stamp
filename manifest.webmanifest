@@ -1,6 +1,6 @@
 {
-  "name": "도장 달력",
-  "short_name": "도장 달력",
+  "name": "꼭 지켜요",
+  "short_name": "꼭 지켜요",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffdfe7",
