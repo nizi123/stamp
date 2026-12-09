@@ -156,7 +156,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 <div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
 <div class="grid" id="grid"></div>
 </section>
-<section class="log"><h2 id="logt">이번 달 기록</h2><ol id="log"></ol><button class="share" id="share" type="button">남자친구에게 달력 주소 보내기</button></section>
+<section class="log"><h2 id="logt">이번 달 기록</h2><ol id="log"></ol><button class="share" id="share" type="button">태환이에게 달력 주소 보내기</button></section>
 </div>
 
 <nav class="tray" aria-label="도장">
@@ -166,7 +166,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 
 <div class="veil" id="veil"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="grab"></div><h3 id="sht"></h3><div id="ents"></div><p class="add">이 날에 도장 찍기</p><div class="adds" id="adds"></div><button class="done" id="done" type="button">완료</button></section>
-<div class="setup" id="setup" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-tteok"/></svg><h2>우리 도장 달력</h2><p>둘만 아는 주소로 달력을 하나 만들어요. 만든 뒤 그 주소를 남자친구에게 보내면 같이 찍을 수 있어요.</p><button class="done" id="mk" type="button">새 달력 만들기</button><p style="margin-top:14px;font-size:14px">받은 주소가 있다면 그 주소로 열어 주세요.</p></div></div>
+<div class="setup" id="setup" hidden><div><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#s-tteok"/></svg><h2>우리 도장 달력</h2><p>둘만 아는 주소로 달력을 하나 만들어요. 만든 뒤 그 주소를 태환이에게 보내면 같이 찍을 수 있어요.</p><button class="done" id="mk" type="button">새 달력 만들기</button><p style="margin-top:14px;font-size:14px">받은 주소가 있다면 그 주소로 열어 주세요.</p></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn" type="button"></button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -357,7 +357,7 @@ function newRoom(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz234
 async function share(){
   const url=shareUrl();
   try{if(navigator.share){await navigator.share({title:'도장 달력',text:'우리 도장 달력',url});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url);toast('주소를 복사했어요. 남자친구에게 보내 주세요!')}
+  try{await navigator.clipboard.writeText(url);toast('주소를 복사했어요. 태환이에게 보내 주세요!')}
   catch(e){toast('복사가 안 돼요. 주소창의 주소를 그대로 보내 주세요.')}
 }
 $('share').onclick=share;
