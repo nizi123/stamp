@@ -13,9 +13,7 @@
 
 <br>
 
-<img src="docs/screens/main.png" width="250" alt="이번 달 도장 달력 화면">&nbsp;
-<img src="docs/screens/memo.png" width="250" alt="날짜를 눌러 메모를 쓰는 화면">&nbsp;
-<img src="docs/screens/year.png" width="250" alt="1년 전체 보기 화면">
+<img src="docs/screens/year.png" width="280" alt="1년 전체 보기 화면">
 
 </div>
 
@@ -52,22 +50,13 @@
 제목 위 `2026년 ⌄`를 누르면 열두 달이 한 화면에 나와요. 도장 찍은 날이 색으로 칠해지고 달마다 항목별 횟수가 붙어요. 달을 누르면 그 달로 이동해요.
 
 **같이 쓰기**
-처음 `새 달력 만들기`를 누르면 둘만 아는 방 코드가 붙은 주소가 생겨요. `태환이에게 달력 주소 보내기`로 그 주소를 보내면 두 사람이 같은 달력을 함께 써요.
+처음 `새 달력 만들기`를 누르면 둘만 아는 방 코드가 붙은 주소가 생겨요. `달력 주소 보내기` 버튼으로 그 주소를 보내면 두 사람이 같은 달력을 함께 써요.
 
 <br>
 
 ## 금연 디데이
 
 달력 위쪽 초록 카드에 금연 며칠째인지와 다음 목표(7일, 14일, 30일, 100일, 1년 …)까지 남은 날이 보여요. 카드를 누르면 포기하거나 다시 도전할 수 있어요.
-
-<table>
-<tr>
-<td align="center" width="25%"><img src="docs/screens/quit.png" width="190" alt="금연 상세"><br><b>금연 상세</b><br><sub>달성한 목표는 초록색</sub></td>
-<td align="center" width="25%"><img src="docs/screens/giveup.png" width="190" alt="포기 확인 팝업"><br><b>정말정말정말 포기하꺼야?</b><br><sub>OK를 누르면 휴식중으로</sub></td>
-<td align="center" width="25%"><img src="docs/screens/cheer.png" width="190" alt="응원 팝업"><br><b>태쥐를 응원해요 ♥♥</b><br><sub>다시 도전을 누르면</sub></td>
-<td align="center" width="25%"><img src="docs/screens/restart.png" width="190" alt="다시 1일째"><br><b>다시 1일째</b><br><sub>누른 날이 새 시작일</sub></td>
-</tr>
-</table>
 
 - **포기**: 날짜를 지우지 않고 **금연 휴식중**으로 바뀌어요. 쉬는 동안은 날짜를 세지 않아요.
 - **다시 도전**: 누른 날부터 1일째로 다시 세고, `2번째 도전`처럼 도전 횟수가 붙어요.
