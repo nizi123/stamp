@@ -98,6 +98,8 @@
 ```
 .
 ├── index.html            앱 전체 (화면, 스타일, 동작, 도장 그림)
+├── strings/
+│   └── ko.js             화면에 나오는 모든 문구 (한국어)
 ├── firebase-config.js    Firebase 웹 앱 설정값 (공개돼도 되는 식별자)
 ├── firestore.rules       Firestore 보안 규칙
 ├── firebase.json         Firebase CLI 설정
@@ -111,6 +113,7 @@
 - **도장 그림**: 모두 SVG로 직접 그렸고, 잉크가 번진 듯한 질감은 SVG 필터로 냈어요.
 - **글꼴**: 제목은 [Jua](https://fonts.google.com/specimen/Jua), 본문은 [Gowun Dodum](https://fonts.google.com/specimen/Gowun+Dodum)을 썼어요.
 - **오프라인**: Firestore 오프라인 저장을 켜 두어서, 잠깐 인터넷이 끊겨도 찍은 도장이 사라지지 않아요.
+- **문구**: 화면에 나오는 글은 모두 [`strings/ko.js`](strings/ko.js)에 키로 모아 두었어요. `index.html`에는 `S.monthTitle(12)`나 `data-s="today"`처럼 키만 들어 있어요.
 - **화면 모드**: 휴대폰 설정에 따라 밝은 화면과 어두운 화면이 함께 지원돼요.
 
 <br>
@@ -142,6 +145,17 @@ rooms/{방 코드}/meta/quit          from: 금연 시작일, n: 도전 횟수, 
 1. `index.html`을 고쳐요.
 2. `<meta name="app-ver" content="…">` 숫자를 하나 올려요. 이 숫자가 바뀌어야 이미 설치된 앱이 새 버전을 알아채요.
 3. `main` 브랜치에 push하면 1~2분 뒤 GitHub Pages에 반영돼요.
+
+**문구를 고칠 때**
+
+- [`strings/ko.js`](strings/ko.js)에서 값만 바꾸면 돼요. 숫자나 이름이 들어가는 문구는 함수라서 어순까지 자유롭게 바꿀 수 있어요.
+- 파일 맨 위의 애칭 세 개를 `''`로 비우면, 이름 없이 자연스러운 문구로 바뀌어요.
+- 고친 뒤에는 위처럼 `app-ver`를 올려요. 문구 파일도 이 숫자로 새로 받아와요.
+
+**다른 언어를 더할 때**
+
+1. `strings/ko.js`를 복사해 `strings/en.js`처럼 만들고 값을 번역해요.
+2. `index.html` 맨 위의 `const L=['ko']`에 언어 코드를 더해요. 휴대폰 언어가 목록에 있으면 그 언어로, 없으면 첫 번째 언어로 보여요.
 
 **보안 규칙을 고칠 때**
 
