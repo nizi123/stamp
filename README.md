@@ -93,11 +93,20 @@
 
 ## 만든 방식
 
-빌드 과정 없는 HTML 파일 하나에 화면과 동작이 모두 들어 있어요. 페이지는 GitHub Pages가, 두 사람이 함께 보는 기록은 Firebase Cloud Firestore가 맡아요.
+빌드 과정 없이 HTML, CSS, JavaScript 파일을 그대로 올려요. 고치고 push하면 바로 배포돼요. 페이지는 GitHub Pages가, 두 사람이 함께 보는 기록은 Firebase Cloud Firestore가 맡아요.
 
 ```
 .
-├── index.html            앱 전체 (화면, 스타일, 동작, 도장 그림)
+├── index.html            화면 뼈대와 도장 그림(SVG), 파일 불러오기
+├── style.css             스타일
+├── js/
+│   ├── util.js           함께 쓰는 도구: 항목 표, 날짜, 도장 그림, 알림
+│   ├── store.js          저장(Firestore 또는 이 기기), 방 코드, 주소 보내기
+│   ├── calendar.js       달력, 남은 횟수, 도장 상자, 날짜 시트
+│   ├── quit.js           금연 디데이
+│   ├── year.js           1년 보기
+│   ├── main.js           버튼 연결, 자동 업데이트, 시작
+│   └── globals.d.ts      타입 검사용 선언 (도장, 금연 상태, 저장소 모양)
 ├── strings/
 │   └── ko.js             화면에 나오는 모든 문구 (한국어)
 ├── firebase-config.js    Firebase 웹 앱 설정값 (공개돼도 되는 식별자)
@@ -105,6 +114,8 @@
 ├── firebase.json         Firebase CLI 설정
 ├── .firebaserc           Firebase 프로젝트 지정
 ├── icon.png              홈 화면 아이콘
+├── package.json          타입 검사 도구 (배포에는 쓰이지 않아요)
+├── tsconfig.json         타입 검사 설정
 ├── scripts/
 │   └── deploy-rules.js   보안 규칙 배포 스크립트
 └── docs/screens/         README 캡처
@@ -113,7 +124,9 @@
 - **도장 그림**: 모두 SVG로 직접 그렸고, 잉크가 번진 듯한 질감은 SVG 필터로 냈어요.
 - **글꼴**: 제목은 [Jua](https://fonts.google.com/specimen/Jua), 본문은 [Gowun Dodum](https://fonts.google.com/specimen/Gowun+Dodum)을 썼어요.
 - **오프라인**: Firestore 오프라인 저장을 켜 두어서, 잠깐 인터넷이 끊겨도 찍은 도장이 사라지지 않아요.
-- **문구**: 화면에 나오는 글은 모두 [`strings/ko.js`](strings/ko.js)에 키로 모아 두었어요. `index.html`에는 `S.monthTitle(12)`나 `data-s="today"`처럼 키만 들어 있어요.
+- **문구**: 화면에 나오는 글은 모두 [`strings/ko.js`](strings/ko.js)에 키로 모아 두었어요. 코드에는 `S.monthTitle(12)`나 `data-s="today"`처럼 키만 들어 있어요.
+- **파일 나누기**: `js/`의 파일들은 모듈이 아닌 일반 스크립트라서 서로의 함수와 값을 그대로 써요. `index.html` 맨 아래에서 `util.js` → … → `main.js` 순서로 불러오고, 버튼 연결과 시작은 모두 마지막 `main.js`에서 해요.
+- **타입 검사**: 각 파일 맨 위의 `// @ts-check`와 주석의 타입 표시로 TypeScript 검사를 받아요. 문구 키 오타, 도장 종류 오타, 빠진 null 확인 같은 실수를 배포 전에 잡아요.
 - **화면 모드**: 휴대폰 설정에 따라 밝은 화면과 어두운 화면이 함께 지원돼요.
 
 <br>
@@ -142,9 +155,14 @@ rooms/{방 코드}/meta/quit          from: 금연 시작일, n: 도전 횟수, 
 
 **화면이나 동작을 고칠 때**
 
-1. `index.html`을 고쳐요.
-2. `<meta name="app-ver" content="…">` 숫자를 하나 올려요. 이 숫자가 바뀌어야 이미 설치된 앱이 새 버전을 알아채요.
-3. `main` 브랜치에 push하면 1~2분 뒤 GitHub Pages에 반영돼요.
+1. `js/`, `style.css`, `index.html` 중 필요한 파일을 고쳐요.
+2. 타입 검사를 돌려요. 처음 한 번만 `npm install`이 필요해요.
+   ```bash
+   npm install       # 처음 한 번
+   npm run check     # 오류가 없으면 아무것도 안 나와요
+   ```
+3. `index.html`의 `<meta name="app-ver" content="…">` 숫자를 하나 올려요. 모든 파일을 이 숫자를 붙여 불러오기 때문에, 숫자가 바뀌어야 이미 설치된 앱이 새 파일을 받아요.
+4. `main` 브랜치에 push하면 1~2분 뒤 GitHub Pages에 반영돼요.
 
 **문구를 고칠 때**
 

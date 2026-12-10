@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "files": [
+    "js/globals.d.ts",
+    "strings/ko.js",
+    "js/util.js",
+    "js/store.js",
+    "js/calendar.js",
+    "js/quit.js",
+    "js/year.js",
+    "js/main.js"
+  ]
+}
