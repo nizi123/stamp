@@ -50,12 +50,13 @@ function boot(){
   $('setup').hidden=true;
   if(location.search!=='?r='+room||location.hash)history.replaceState(null,'',location.pathname+'?r='+room);
   lsSet(RK,room);
-  if(!window.FB_CONFIG||!window.firebase){try{quit=cleanQuit(JSON.parse(lsGet(QK)||'null'))||quit}catch(e){}store=localStore();ready=true;banner(S.offline);render();return}
+  if(!window.FB_CONFIG||!window.firebase){try{quit=cleanQuit(JSON.parse(lsGet(QK)||'null'))||quit}catch(e){}store=localStore();couponBoot(null);ready=true;banner(S.offline);render();return}
   const app=firebase.apps.length?firebase.app():firebase.initializeApp(window.FB_CONFIG);
   const fs=firebase.firestore(app);
   fs.enablePersistence({synchronizeTabs:true}).catch(()=>{});
   const rd=fs.collection('rooms').doc(room);
   store=dbStore(rd.collection('stamps'));
   quitRef=rd.collection('meta').doc('quit');
+  couponBoot(rd);
   quitRef.onSnapshot(/** @param {any} s */s=>{const q=s.exists?cleanQuit(s.data()):null;if(q){quit=q;render()}},()=>{});
 }

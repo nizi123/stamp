@@ -24,6 +24,7 @@ function render(){
   $('ttl').textContent=S.monthTitle(view.m+1);
   $('yrt').textContent=S.year(view.y);
   renderDday();
+  renderCbox();
   if(yearOpen)renderYear();
   $('tdy').setAttribute('aria-label',isNow?S.todaySee:S.todayBack);
   const mi=monthItems();

@@ -12,16 +12,36 @@ service cloud.firestore {
         && request.resource.data.r is number
         && request.resource.data.at is number;
     }
-    // Shared quit-smoking start date for the room: rooms/{room}/meta/quit
+    // Coupons one person gives the other: rooms/{room}/coupons/{id}
+    match /rooms/{room}/coupons/{id} {
+      allow read, delete: if room.size() >= 20;
+      allow create, update: if room.size() >= 20
+        && request.resource.data.keys().hasOnly(['n', 'b', 'w', 'u', 'c', 'f', 'at', 'used'])
+        && request.resource.data.n is string && request.resource.data.n.size() >= 1 && request.resource.data.n.size() <= 20
+        && request.resource.data.b is string && request.resource.data.b.size() <= 200
+        && request.resource.data.w is string && request.resource.data.w.size() <= 200
+        && request.resource.data.u is string && (request.resource.data.u.size() == 0 || request.resource.data.u.size() == 10)
+        && request.resource.data.c is int && request.resource.data.c >= 0 && request.resource.data.c <= 4
+        && request.resource.data.f in ['a', 'b']
+        && request.resource.data.at is number
+        && request.resource.data.used is string && (request.resource.data.used.size() == 0 || request.resource.data.used.size() == 10);
+    }
+    // rooms/{room}/meta/quit: shared quit-smoking state; rooms/{room}/meta/names: the two people's names
     match /rooms/{room}/meta/{id} {
       allow read: if room.size() >= 20;
-      allow create, update: if room.size() >= 20 && id == 'quit'
-        && request.resource.data.keys().hasOnly(['from', 'n', 'at', 'p', 'ps'])
-        && (!('p' in request.resource.data) || request.resource.data.p is bool)
-        && (!('ps' in request.resource.data) || (request.resource.data.ps is string && request.resource.data.ps.size() <= 10))
-        && request.resource.data.from is string && request.resource.data.from.size() == 10
-        && request.resource.data.n is number && request.resource.data.n >= 1 && request.resource.data.n < 100000
-        && request.resource.data.at is number;
+      allow create, update: if room.size() >= 20 && (
+        (id == 'quit'
+          && request.resource.data.keys().hasOnly(['from', 'n', 'at', 'p', 'ps'])
+          && (!('p' in request.resource.data) || request.resource.data.p is bool)
+          && (!('ps' in request.resource.data) || (request.resource.data.ps is string && request.resource.data.ps.size() <= 10))
+          && request.resource.data.from is string && request.resource.data.from.size() == 10
+          && request.resource.data.n is number && request.resource.data.n >= 1 && request.resource.data.n < 100000
+          && request.resource.data.at is number)
+        || (id == 'names'
+          && request.resource.data.keys().hasOnly(['a', 'b', 'at'])
+          && request.resource.data.a is string && request.resource.data.a.size() >= 1 && request.resource.data.a.size() <= 10
+          && request.resource.data.b is string && request.resource.data.b.size() >= 1 && request.resource.data.b.size() <= 10
+          && request.resource.data.at is number));
     }
   }
 }

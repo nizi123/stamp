@@ -35,6 +35,30 @@ interface Quit {
   ps: string;
 }
 
+/** 두 사람: a = 첫 번째 사람, b = 두 번째 사람 (이름은 rooms/{방}/meta/names) */
+type Who = 'a' | 'b';
+
+/** 쿠폰 한 장: rooms/{방}/coupons/{id}. 받는 사람은 준 사람(f)이 아닌 쪽 */
+interface Coupon {
+  id: string;
+  /** 쿠폰 이름 (20자까지) */
+  n: string;
+  /** 쿠폰 내용 (200자까지) */
+  b: string;
+  /** 발급 이유 (200자까지) */
+  w: string;
+  /** 마지막 날 YYYY-MM-DD, 기한 없음이면 '' */
+  u: string;
+  /** 색 번호 (CC) */
+  c: number;
+  /** 준 사람 */
+  f: Who;
+  /** 준 시각 (ms) */
+  at: number;
+  /** 사용한 날 YYYY-MM-DD, 아직이면 '' */
+  used: string;
+}
+
 /** 도장 저장소: Firestore 또는 이 기기 */
 interface Store {
   add(i: Item): Promise<unknown>;
