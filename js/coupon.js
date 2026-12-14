@@ -5,8 +5,8 @@
 const CC=['#d42a6a','#2f6fdb','#13785a','#c2410c','#7a4fc9'];
 /** @type {Coupon[]} */
 let coupons=[];
-/** 두 사람 이름: rooms/{방}/meta/names. 코드에는 넣지 않는다 */
-let names={a:'',b:''};
+/** 두 사람 이름: rooms/{방}/meta/names. 코드에는 넣지 않는다. t: 휴대폰 주인이 정해진 사람('', 'a', 'b', 'ab') */
+let names={a:'',b:'',t:''};
 /** @type {Who|null} 이 휴대폰 주인 (이 기기에만 기억) */
 let me=null;
 /** @type {any} Firestore 컬렉션 rooms/{방}/coupons, Firebase가 없으면 null */
@@ -27,7 +27,7 @@ let shownSince=0;
 /** @type {string|null} 방금 써서 도장 애니메이션할 쿠폰 */
 let freshUse=null;
 const CK='stamp-coupons',NK='stamp-names';
-const meKey=()=>'stamp-me-'+room,seenKey=()=>'stamp-cseen-'+room;
+const meKey=()=>'stamp-me-'+room,seenKey=()=>'stamp-cseen-'+room,autoKey=()=>'stamp-me-auto-'+room;
 
 /** @param {unknown} v @returns {v is Who} */
 const isWho=v=>v==='a'||v==='b';
@@ -44,8 +44,25 @@ const cleanCoupon=o=>{
 };
 /** @param {Coupon|null} c @returns {c is Coupon} */
 const isCoupon=c=>c!==null;
+/** 'ba', 'a' 같은 글자를 '', 'a', 'b', 'ab' 중 하나로 @param {unknown} t */
+const cleanTaken=t=>{const s=String(t||'');return (s.includes('a')?'a':'')+(s.includes('b')?'b':'')};
 /** @param {any} o */
-const cleanNames=o=>({a:String(o?.a||'').trim().slice(0,10),b:String(o?.b||'').trim().slice(0,10)});
+const cleanNames=o=>({a:String(o?.a||'').trim().slice(0,10),b:String(o?.b||'').trim().slice(0,10),t:cleanTaken(o?.t)});
+/** 이름을 바로 반영하고 저장한다. 실패하면 되돌린다 @param {{a:string,b:string,t:string}} next */
+function saveNames(next){
+  const prev=names;names=next;
+  if(namesRef)Promise.resolve(namesRef.set({a:next.a,b:next.b,t:next.t,at:Date.now()})).catch(()=>{names=prev;render();toast(S.saveFailNet)});
+  else lsSet(NK,JSON.stringify(next));
+}
+/** 이 사람의 휴대폰이 정해졌다고 달력에 남긴다 @param {Who} w */
+function claim(w){if(names.a&&names.b&&!names.t.includes(w))saveNames({...names,t:cleanTaken(names.t+w)})}
+/** 이름이 바뀔 때마다: 주인이 정해진 휴대폰이면 달력에 남기고,
+ *  아직 모르는 휴대폰인데 한 사람만 정해져 있으면 남은 사람으로 바로 정한다 */
+function syncWho(){
+  if(me){claim(me);return}
+  if(!names.a||!names.b||names.t.length!==1)return;
+  me=other(/** @type {Who} */(names.t));lsSet(meKey(),me);lsSet(autoKey(),'1');claim(me);
+}
 
 /** 보이는 이름: 이 휴대폰 주인은 '나' @param {Who} w */
 const nm=w=>w===me?S.me:(names[w]||S.someone);
@@ -88,12 +105,13 @@ function couponBoot(rd){
   if(!rd){
     try{coupons=(JSON.parse(lsGet(CK)||'[]')||[]).map(cleanCoupon).filter(isCoupon)}catch(e){coupons=[]}
     try{names=cleanNames(JSON.parse(lsGet(NK)||'null'))}catch(e){}
+    syncWho();
     return;
   }
   couponCol=rd.collection('coupons');
   couponCol.onSnapshot(/** @param {any} s */s=>{coupons=s.docs.map(/** @param {any} x */x=>cleanCoupon({...x.data(),id:x.id})).filter(isCoupon);render()},()=>{});
   namesRef=rd.collection('meta').doc('names');
-  namesRef.onSnapshot(/** @param {any} s */s=>{if(s.exists){names=cleanNames(s.data());render()}},()=>{});
+  namesRef.onSnapshot(/** @param {any} s */s=>{if(s.exists){names=cleanNames(s.data());syncWho();render()}},()=>{});
 }
 /** 쿠폰 한 장 저장 (새로 만들기와 고치기 모두) @param {Coupon} c */
 function putCoupon(c){
@@ -142,6 +160,7 @@ function openCv(){
   cOpen=true;shownSince=cSeen;markSeen();
   renderCv();$('cv').classList.add('on');$('cv').scrollTop=0;
   if(!me)openWho();
+  else if(lsGet(autoKey())){lsSet(autoKey(),'');toast(S.autoSet(names[me]),S.change,openWho)}
 }
 function closeCv(){cOpen=false;markSeen();$('cv').classList.remove('on');render()}
 const markSeen=()=>{cSeen=Date.now();lsSet(seenKey(),String(cSeen))};
@@ -259,12 +278,9 @@ function saveWho(){
   if(!a||!b){toast(S.needNames);return}
   if(a===b){toast(S.sameNames);return}
   if(!wSel){toast(S.needMe);return}
-  if(a!==names.a||b!==names.b){
-    const prev=names;names={a,b};
-    if(namesRef)Promise.resolve(namesRef.set({a,b,at:Date.now()})).catch(()=>{names=prev;render();toast(S.saveFailNet)});
-    else lsSet(NK,JSON.stringify(names));
-  }
-  me=wSel;lsSet(meKey(),me);
+  const t=cleanTaken(names.t+wSel);
+  if(a!==names.a||b!==names.b||t!==names.t)saveNames({a,b,t});
+  me=wSel;lsSet(meKey(),me);lsSet(autoKey(),'');
   whoOpen=false;$('wsheet').classList.remove('on');syncVeil();render();
   toast(S.whoSaved(names[me]));
 }

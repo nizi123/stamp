@@ -38,7 +38,8 @@ service cloud.firestore {
           && request.resource.data.n is number && request.resource.data.n >= 1 && request.resource.data.n < 100000
           && request.resource.data.at is number)
         || (id == 'names'
-          && request.resource.data.keys().hasOnly(['a', 'b', 'at'])
+          && request.resource.data.keys().hasOnly(['a', 'b', 't', 'at'])
+          && (!('t' in request.resource.data) || request.resource.data.t in ['', 'a', 'b', 'ab'])
           && request.resource.data.a is string && request.resource.data.a.size() >= 1 && request.resource.data.a.size() <= 10
           && request.resource.data.b is string && request.resource.data.b.size() >= 1 && request.resource.data.b.size() <= 10
           && request.resource.data.at is number));
