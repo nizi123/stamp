@@ -2,7 +2,7 @@
 // 여러 파일이 함께 쓰는 도구: 항목 표, 날짜, 글자 처리, 도장 그림, 알림
 
 /** @type {{k:Kind,lim:number}[]} 항목과 한 달 한도 */
-const LIMITS=[{k:'eat',lim:4},{k:'drink',lim:8},{k:'tteok',lim:2},{k:'taxi',lim:2}];
+const LIMITS=[{k:'eat',lim:5},{k:'drink',lim:8},{k:'tteok',lim:1},{k:'taxi',lim:2}];
 const T=LIMITS.map(t=>({...t,...S.items[t.k]}));
 const TM=/** @type {Record<Kind,typeof T[number]>} */(Object.fromEntries(T.map(t=>[t.k,t])));
 /** @param {string} k @returns {k is Kind} */
