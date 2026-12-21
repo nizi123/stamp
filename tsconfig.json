@@ -15,7 +15,7 @@
     "js/store.js",
     "js/calendar.js",
     "js/quit.js",
-    "js/year.js", "js/coupon.js",
+    "js/year.js", "js/coupon.js", "js/ballpark.js",
     "js/main.js"
   ]
 }

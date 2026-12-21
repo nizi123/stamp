@@ -25,6 +25,7 @@ function render(){
   $('yrt').textContent=S.year(view.y);
   renderDday();
   renderCbox();
+  renderBp();
   if(yearOpen)renderYear();
   $('tdy').setAttribute('aria-label',isNow?S.todaySee:S.todayBack);
   const mi=monthItems();
@@ -38,10 +39,10 @@ function render(){
   let h='';
   for(let i=0;i<first;i++)h+='<button class="day" type="button" disabled aria-hidden="true"></button>';
   for(let d=1;d<=dim;d++){
-    const key=ymd(view.y,view.m,d),di=dayItems(key),wd=(first+d-1)%7,n=Math.min(di.length,4);
-    const ink=di.slice(0,4).map(i=>imp(i.t,i.r,i.id===freshId?'fresh':'')).join('');
-    const names=di.map(i=>TM[i.t].n).join(', ');
-    h+=`<button class="day${wd===0?' sun':wd===6?' sat':''}${key===TODAY?' tdy':''}" type="button" data-d="${key}" aria-label="${esc(S.dayAria(d,names))}"><span class="dn">${d}</span><span class="inks n${n}">${ink}</span>${di.length>4?`<span class="more">+${di.length-4}</span>`:''}</button>`;
+    const key=ymd(view.y,view.m,d),di=dayItems(key),dv=visits.filter(x=>x.d===key),wd=(first+d-1)%7,all=di.length+dv.length,n=Math.min(all,4);
+    const ink=dv.slice(0,4).map((x,j)=>ballImp((j%2?1:-1)*6)).join('')+di.slice(0,Math.max(0,4-dv.length)).map(i=>imp(i.t,i.r,i.id===freshId?'fresh':'')).join('');
+    const names=[...dv.map(x=>S.bpCalAria(S.parks[x.p].s)),...di.map(i=>TM[i.t].n)].join(', ');
+    h+=`<button class="day${wd===0?' sun':wd===6?' sat':''}${key===TODAY?' tdy':''}" type="button" data-d="${key}" aria-label="${esc(S.dayAria(d,names))}"><span class="dn">${d}</span><span class="inks n${n}">${ink}</span>${all>4?`<span class="more">+${all-4}</span>`:''}</button>`;
   }
   for(let i=(first+dim)%7;i&&i<7;i++)h+='<button class="day" type="button" disabled aria-hidden="true"></button>';
   $('grid').innerHTML=h;
@@ -102,6 +103,7 @@ const memoBoxes=()=>/** @type {NodeListOf<HTMLTextAreaElement>} */(document.quer
 function renderSheet(){
   if(!openD)return;
   const {d,focusId}=openD,di=dayItems(d);
+  renderBpDay(d);
   $('sht').innerHTML=`${esc(label(d))}<small style="font:14px 'Gowun Dodum',sans-serif;color:var(--mute)">${S.count(di.length)}</small>`;
   /** @type {Record<string,string>} 다시 그려도 쓰던 메모가 지워지지 않게 */
   const keep={};memoBoxes().forEach(t=>keep[t.dataset.id||'']=t.value);

@@ -26,7 +26,31 @@ service cloud.firestore {
         && request.resource.data.at is number
         && request.resource.data.used is string && (request.resource.data.used.size() == 0 || request.resource.data.used.size() == 10);
     }
-    // rooms/{room}/meta/quit: shared quit-smoking state; rooms/{room}/meta/names: the two people's names
+    // Ballpark visits: rooms/{room}/visits/{id}. Photos are separate docs: rooms/{room}/photos/{visitId}-{0..2}
+    match /rooms/{room}/visits/{id} {
+      allow read, delete: if room.size() >= 20;
+      allow create, update: if room.size() >= 20
+        && request.resource.data.keys().hasOnly(['p', 'd', 'h', 'v', 'hs', 'vs', 'm', 'n', 'at'])
+        && request.resource.data.p in ['jamsil', 'gocheok', 'incheon', 'suwon', 'daejeon', 'daegu', 'gwangju', 'changwon', 'sajik']
+        && request.resource.data.d is string && request.resource.data.d.size() == 10
+        && request.resource.data.h in ['lotte', 'hanwha', 'samsung', 'kia', 'nc', 'lg', 'doosan', 'kiwoom', 'ssg', 'kt']
+        && (request.resource.data.v == '' || request.resource.data.v in ['lotte', 'hanwha', 'samsung', 'kia', 'nc', 'lg', 'doosan', 'kiwoom', 'ssg', 'kt'])
+        && request.resource.data.hs is int && request.resource.data.hs >= 0 && request.resource.data.hs <= 99
+        && request.resource.data.vs is int && request.resource.data.vs >= 0 && request.resource.data.vs <= 99
+        && request.resource.data.m is string && request.resource.data.m.size() <= 100
+        && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 3
+        && request.resource.data.at is number;
+    }
+    match /rooms/{room}/photos/{id} {
+      allow read, delete: if room.size() >= 20;
+      allow create, update: if room.size() >= 20
+        && request.resource.data.keys().hasOnly(['v', 'i', 's', 'at'])
+        && request.resource.data.v is string && request.resource.data.v.size() <= 40
+        && request.resource.data.i is int && request.resource.data.i >= 0 && request.resource.data.i <= 2
+        && request.resource.data.s is string && request.resource.data.s.size() <= 800000
+        && request.resource.data.at is number;
+    }
+    // rooms/{room}/meta/quit: shared quit-smoking state; rooms/{room}/meta/names: the two people's names; rooms/{room}/meta/fans: their teams
     match /rooms/{room}/meta/{id} {
       allow read: if room.size() >= 20;
       allow create, update: if room.size() >= 20 && (
@@ -42,6 +66,11 @@ service cloud.firestore {
           && (!('t' in request.resource.data) || request.resource.data.t in ['', 'a', 'b', 'ab'])
           && request.resource.data.a is string && request.resource.data.a.size() >= 1 && request.resource.data.a.size() <= 10
           && request.resource.data.b is string && request.resource.data.b.size() >= 1 && request.resource.data.b.size() <= 10
+          && request.resource.data.at is number)
+        || (id == 'fans'
+          && request.resource.data.keys().hasOnly(['a', 'b', 'at'])
+          && (request.resource.data.a == '' || request.resource.data.a in ['lotte', 'hanwha', 'samsung', 'kia', 'nc', 'lg', 'doosan', 'kiwoom', 'ssg', 'kt'])
+          && (request.resource.data.b == '' || request.resource.data.b in ['lotte', 'hanwha', 'samsung', 'kia', 'nc', 'lg', 'doosan', 'kiwoom', 'ssg', 'kt'])
           && request.resource.data.at is number));
     }
   }

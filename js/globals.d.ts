@@ -65,3 +65,30 @@ interface Store {
   update(id: string, p: Partial<Item>): Promise<unknown>;
   remove(id: string): Promise<unknown>;
 }
+
+/** 구단 */
+type Team = 'lotte' | 'hanwha' | 'samsung' | 'kia' | 'nc' | 'lg' | 'doosan' | 'kiwoom' | 'ssg' | 'kt';
+/** 1군 홈구장 */
+type Park = 'jamsil' | 'gocheok' | 'incheon' | 'suwon' | 'daejeon' | 'daegu' | 'gwangju' | 'changwon' | 'sajik';
+
+/** 야구장에 간 날 하나: rooms/{방}/visits/{id}. 사진은 rooms/{방}/photos/{id}-{0..2} */
+interface Visit {
+  id: string;
+  p: Park;
+  /** 간 날 YYYY-MM-DD */
+  d: string;
+  /** 홈팀 (잠실만 둘 중 하나를 고른다) */
+  h: Team;
+  /** 원정팀, 경기 기록을 안 쓰면 '' */
+  v: Team | '';
+  /** 홈팀 점수 */
+  hs: number;
+  /** 원정팀 점수 */
+  vs: number;
+  /** 한 줄 메모 (100자까지) */
+  m: string;
+  /** 사진 수 0~3 */
+  n: number;
+  /** 저장한 시각 (ms) */
+  at: number;
+}

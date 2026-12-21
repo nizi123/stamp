@@ -26,7 +26,7 @@ $('months').onclick=e=>{const b=hit(e,'[data-m]');if(!b)return;view={y:yv,m:Numb
 // 새 버전이 올라오면 다시 불러온다 (홈 화면 앱 포함)
 const VER=APP_VER;
 async function checkUpdate(){
-  if(openD||hold||yearOpen||qOpen||cOpen)return;
+  if(openD||hold||yearOpen||qOpen||cOpen||bOpen)return;
   try{
     const t=await (await fetch(location.pathname+'?ver-check='+Date.now(),{cache:'no-store'})).text();
     const m=t.match(/<meta name="app-ver" content="([^"]+)"/);
@@ -54,7 +54,7 @@ $('cheer').onclick=e=>{if(/** @type {Element} */(e.target).id==='cheer')$('cheer
 $('cfno').onclick=closeCf;$('cfok').onclick=giveUp;
 $('cf').onclick=e=>{if(/** @type {Element} */(e.target).id==='cf')closeCf()};
 $('veil').onclick=()=>{if(qOpen)closeQuit();else closeSheet()};$('done').onclick=closeSheet;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(escCoupons())return;if($('cheer').classList.contains('on'))$('cheer').classList.remove('on');else if($('cf').classList.contains('on'))closeCf();else if(qOpen)closeQuit();else if(yearOpen)closeYear();else if(openD)closeSheet();else if(hold){hold=null;renderTray()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(escCoupons()||escBallpark())return;if($('cheer').classList.contains('on'))$('cheer').classList.remove('on');else if($('cf').classList.contains('on'))closeCf();else if(qOpen)closeQuit();else if(yearOpen)closeYear();else if(openD)closeSheet();else if(hold){hold=null;renderTray()}}});
 $('sheet').onclick=e=>{
   const del=hit(e,'[data-del]'),add=kindAt(hit(e,'[data-add]'),'add');
   if(del){
@@ -80,6 +80,7 @@ $('cal').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx
 
 $('share').onclick=share;
 wireCoupons();
+wireBallpark();
 render();
 {
   const saved=lsGet(RK);
