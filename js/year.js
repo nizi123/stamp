@@ -19,7 +19,7 @@ function renderYear(){
     cells+='<i class="e"></i>'.repeat(42-first-dim);
     const cnt=T.map(t=>{const c=mi.filter(i=>i.t===t.k).length;return `<span class="${c>t.lim?'ov':c?'':'z'}">${imp(t.k)}${c}/${t.lim}</span>`}).join('');
     const cur=yv===view.y&&m===view.m;
-    h+=`<button class="mc${cur?' cur':''}" type="button" data-m="${m}" aria-label="${esc(S.monthAria(yv,m+1,mi.length))}"><h3>${S.month(m+1)}<small>${S.count(mi.length)}</small></h3><span class="mini">${cells}</span><span class="mcnt">${cnt}</span></button>`;
+    h+=`<button class="mc${cur?' cur':''}" type="button" data-m="${m}" aria-label="${esc(S.monthAria(yv,m+1,mi.length))}"><h3>${S.month(m+1)}</h3><span class="mini">${cells}</span><span class="mcnt">${cnt}</span></button>`;
   }
   $('months').innerHTML=h;
 }

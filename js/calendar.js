@@ -27,22 +27,16 @@ function render(){
   renderCbox();
   renderBp();
   if(yearOpen)renderYear();
-  $('tdy').setAttribute('aria-label',isNow?S.todaySee:S.todayBack);
+  $('tdy').hidden=isNow;
   const mi=monthItems();
-  $('chips').innerHTML=T.map(t=>{
-    const c=mi.filter(i=>i.t===t.k).length,o=c>t.lim;
-    const st=c<t.lim?S.left(t.lim-c):c===t.lim?S.monthDone:S.over(c-t.lim);
-    const pips=Array.from({length:Math.max(t.lim,c)},(_,i)=>`<i class="${i<Math.min(c,t.lim)?'f':i>=t.lim?'x':''}"></i>`).join('');
-    return `<button class="chip${o?' over':''}" type="button" data-k="${t.k}" style="color:var(--c-${t.k})" aria-label="${esc(S.chipAria(t.n,c,t.lim))}">${imp(t.k)}<b style="color:var(--ink)">${t.n}<span>${c} / ${t.lim}</span></b><span class="st">${st}</span><span class="pips">${pips}</span></button>`;
-  }).join('');
   const first=new Date(view.y,view.m,1).getDay(),dim=new Date(view.y,view.m+1,0).getDate();
   let h='';
   for(let i=0;i<first;i++)h+='<button class="day" type="button" disabled aria-hidden="true"></button>';
   for(let d=1;d<=dim;d++){
-    const key=ymd(view.y,view.m,d),di=dayItems(key),dv=visits.filter(x=>x.d===key),wd=(first+d-1)%7,all=di.length+dv.length,n=Math.min(all,4);
-    const ink=dv.slice(0,4).map((x,j)=>ballImp((j%2?1:-1)*6)).join('')+di.slice(0,Math.max(0,4-dv.length)).map(i=>imp(i.t,i.r,i.id===freshId?'fresh':'')).join('');
+    const key=ymd(view.y,view.m,d),di=dayItems(key),dv=visits.filter(x=>x.d===key),wd=(first+d-1)%7,all=di.length+dv.length,n=Math.min(all,2);
+    const ink=dv.slice(0,2).map((x,j)=>ballImp((j%2?1:-1)*6)).join('')+di.slice(0,Math.max(0,2-dv.length)).map(i=>imp(i.t,i.r,i.id===freshId?'fresh':'')).join('');
     const names=[...dv.map(x=>S.bpCalAria(S.parks[x.p].s)),...di.map(i=>TM[i.t].n)].join(', ');
-    h+=`<button class="day${wd===0?' sun':wd===6?' sat':''}${key===TODAY?' tdy':''}" type="button" data-d="${key}" aria-label="${esc(S.dayAria(d,names))}"><span class="dn">${d}</span><span class="inks n${n}">${ink}</span>${all>4?`<span class="more">+${all-4}</span>`:''}</button>`;
+    h+=`<button class="day${wd===0?' sun':wd===6?' sat':''}${key===TODAY?' tdy':''}" type="button" data-d="${key}" aria-label="${esc(S.dayAria(d,names))}"><span class="dn">${d}</span><span class="inks n${n}">${ink}</span>${all>2?`<span class="more">+${all-2}</span>`:''}</button>`;
   }
   for(let i=(first+dim)%7;i&&i<7;i++)h+='<button class="day" type="button" disabled aria-hidden="true"></button>';
   $('grid').innerHTML=h;
@@ -55,7 +49,12 @@ function render(){
 function renderTray(){
   const ym=monthKey();
   if(hold&&full(hold,ym))hold=null;
-  $('tools').innerHTML=T.map(t=>`<button class="tool${full(t.k,ym)?' full':''}" type="button" data-k="${t.k}" aria-pressed="${hold===t.k}" style="color:var(--c-${t.k})" ${ready&&!full(t.k,ym)?'':'disabled'} aria-label="${t.n}${full(t.k,ym)?S.usedUpAria:''}"><i class="pad"></i>${tool(t.k)}<span style="color:var(--ink)" data-end="${S.usedUp}">${t.n}</span></button>`).join('');
+  // 이름 밑 점: 이번 달 쓴 만큼 채워지고, 한도를 넘으면 빨간 점이 붙는다
+  $('tools').innerHTML=T.map(t=>{
+    const c=used(t.k,ym),f=full(t.k,ym);
+    const pips=Array.from({length:Math.max(t.lim,c)},(_,i)=>`<i class="${i<Math.min(c,t.lim)?'f':i>=t.lim?'x':''}"></i>`).join('');
+    return `<button class="tool${f?' full':''}" type="button" data-k="${t.k}" aria-pressed="${hold===t.k}" style="color:var(--c-${t.k})" ${ready&&!f?'':'disabled'} aria-label="${esc(S.toolAria(t.n,c,t.lim))}${f?S.usedUpAria:''}"><i class="pad"></i>${tool(t.k)}<span style="color:var(--ink)" data-end="${S.usedUp}">${t.n}</span><i class="pips" aria-hidden="true">${pips}</i></button>`;
+  }).join('');
   document.body.classList.toggle('holding',!!hold);
   if(hold)document.body.style.setProperty('--hold',`var(--c-${hold})`);
   $('hint').innerHTML=!ready?S.loading:hold?`<span>${S.holding(`<b style="color:var(--c-${hold})">${TM[hold].n}</b>`)}</span><button type="button" id="drop">${S.drop}</button>`:S.hintIdle;
@@ -104,7 +103,7 @@ function renderSheet(){
   if(!openD)return;
   const {d,focusId}=openD,di=dayItems(d);
   renderBpDay(d);
-  $('sht').innerHTML=`${esc(label(d))}<small style="font:14px 'Gowun Dodum',sans-serif;color:var(--mute)">${S.count(di.length)}</small>`;
+  $('sht').textContent=label(d);
   /** @type {Record<string,string>} 다시 그려도 쓰던 메모가 지워지지 않게 */
   const keep={};memoBoxes().forEach(t=>keep[t.dataset.id||'']=t.value);
   $('ents').innerHTML=di.length?di.map(i=>`<div class="ent${i.id===focusId?' hi':''}" style="--hold:var(--c-${i.t})">${imp(i.t,i.r)}<div class="eh"><span style="color:var(--c-${i.t})">${TM[i.t].n} <small>${i.at?S.stampedAt(new Date(i.at).toLocaleTimeString(S.locale,{hour:'numeric',minute:'2-digit'})):''}</small></span><button class="del" type="button" data-del="${esc(i.id)}">${S.del}</button></div><textarea id="m-${esc(i.id)}" data-id="${esc(i.id)}" maxlength="300" placeholder="${esc(TM[i.t].ph)}" aria-label="${esc(S.memoAria(TM[i.t].n))}"></textarea></div>`).join(''):`<p class="empty">${S.dayEmpty}</p>`;

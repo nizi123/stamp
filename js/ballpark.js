@@ -103,7 +103,7 @@ function resHtml(x,cls=''){
   let h='';
   if(rivalOf(x)){
     const ra=resOf(x,fans.a);
-    h+=`<p class="rival"><span class="rtag">${S.bpRivalTag}</span>${esc(ra==='w'?S.bpRivalWin(pname('a')):ra==='l'?S.bpRivalWin(pname('b')):S.bpRivalDraw)}</p>`;
+    return `<p class="rival"><span class="rtag">${S.bpRivalTag}</span>${esc(ra==='w'?S.bpRivalWin(pname('a')):ra==='l'?S.bpRivalWin(pname('b')):S.bpRivalDraw)}</p>`;
   }
   const chips=/** @type {Who[]} */(['a','b']).map(w=>{
     const t=fans[w],r=resOf(x,t);
@@ -183,7 +183,7 @@ async function shrink(f){
 /** 머리글 버튼. render()가 부른다 */
 function renderBp(){
   const n=doneParks();
-  $('bpbt').textContent=S.bpBtn(n,PARKS.length);
+  $('bpbt').innerHTML=`<span>${S.bpCard}</span><b class="qn">${n}/${PARKS.length}</b>`;
   $('bpbtn').setAttribute('aria-label',S.bpBtnAria(n,PARKS.length));
   if(bOpen)renderBv();
   if(vOpen)renderVisit();
@@ -202,7 +202,7 @@ function renderBv(){
     line+=` · <strong>${esc(S.bpRival(pname('a'),wa,wb,pname('b')))}</strong>`;
   }
   const people=/** @type {Who[]} */(['a','b']).filter(w=>fans[w]);
-  $('bsum').innerHTML=`<div class="bsn"><b>${n}<small> / ${PARKS.length}</small></b><span>${line}</span><i class="bbar" aria-hidden="true">${PARKS.map((_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</i></div>`
+  $('bsum').innerHTML=`<div class="bsn"><b>${n}<small> / ${PARKS.length}</small></b><span>${line}</span></div>`
     +`<div class="bfans">${people.length?people.map(w=>{const t=/** @type {Team} */(fans[w]),c=st[w==='a'?0:1];return `<span><i class="dot" style="--cc:${WC[w]}"></i>${esc(pname(w))} ${esc(S.teams[t].n)} <em>${esc(S.bpRecord(c.w,c.d,c.l))}</em></span>`}).join(''):`<p>${S.bpNoFans}</p>`}<button type="button" id="bfans">${people.length?S.change:S.bpSetFans}</button></div>`;
   $('btabs').innerHTML=/** @type {const} */([['map',S.tabMap],['list',S.tabList]]).map(([k,l])=>`<button type="button" role="tab" data-btab="${k}" aria-selected="${bTab===k}">${l}</button>`).join('');
   $('bmapw').hidden=bTab!=='map';$('blist').hidden=bTab!=='list';
@@ -228,7 +228,7 @@ function renderList(){
   $('blist').innerHTML=rows.map(({p,pv,off,team})=>{
     const nm=S.parks[p.k],hw=homeOf(p.k);
     const sub=p.t.map(t=>S.teams[t].n).join(' · ')+(hw.length?' · '+S.homeOf(hw.map(pname).join('·')):'');
-    const ds=pv.map(x=>md(x.d)),state=off?S.bpNotYet:(ds.length>3?ds.slice(-3).join(', ')+'…':ds.join(', '))+(pv.length>1?' · '+S.bpTimes(pv.length):'');
+    const ds=pv.map(x=>md(x.d)),state=off?S.bpNotYet:ds.length>3?S.bpTimesLast(pv.length,ds[ds.length-1]):ds.join(', ');
     return `<li><button class="bli${off?' off':''}" type="button" data-park="${p.k}">${bst(team,{off,cls:'sm'})}<span class="blm"><b>${esc(nm.n)}</b><span>${esc(sub)}</span></span><span class="bls">${esc(state)}</span></button></li>`;
   }).join('');
 }
@@ -255,9 +255,9 @@ function renderVisit(){
   const pics=x.n&&!ph?`<div class="vload">${S.bpPhotoLoad}</div>`
     :ph&&ph.length?`<div class="vpics${ph.length>1?' many':''}">${ph.map((s,i)=>`<img src="${esc(s)}" alt="${esc(S.bpPhotoAlt(nm.s,i+1))}">`).join('')}</div>`
     :'<div class="vnone"></div>';
-  $('vbody').innerHTML=`<div class="vh"><h3 id="vst">${esc(nm.n)}</h3><span class="vsub">${hw.length?`<span class="bflag" style="--cc:${hw.length>1?'var(--ink)':WC[hw[0]]}">${esc(S.homeOf(hw.map(pname).join('·')))}</span>`:''}${S.bpVisits(pv.length)}</span></div>`
+  $('vbody').innerHTML=`<div class="vh"><h3 id="vst">${esc(nm.n)}</h3><span class="vsub">${hw.length?`<span class="bflag" style="--cc:${hw.length>1?'var(--ink)':WC[hw[0]]}">${esc(S.homeOf(hw.map(pname).join('·')))}</span>`:''}</span></div>`
     +(pv.length>1?`<div class="vchips" role="tablist" aria-label="${esc(nm.s)}">${pv.map(v=>`<button type="button" role="tab" data-vid="${esc(v.id)}" aria-selected="${v.id===x.id}">${esc(md(v.d))}</button>`).join('')}</div>`:'')
-    +`<div class="vpic${fresh?' fresh':''}">${pics}<span class="vst" role="img" aria-label="${esc(S.bpStampAria(S.teams[x.h].f,bpMd(x.d)))}">${bst(x.h,{r:-12,cls:'lg'})}<span class="vdp" style="--tc:${TC[x.h]}">${esc(md(x.d))}</span></span></div>`
+    +`<div class="vpic${fresh?' fresh':''}">${pics}<span class="vst" role="img" aria-label="${esc(S.bpStampAria(S.teams[x.h].f,bpMd(x.d)))}">${bst(x.h,{r:-12,cls:'lg'})}</span></div>`
     +`<p class="vdate">${esc(S.bpVisitDate(y,m,d,WD[new Date(y,m-1,d).getDay()]))}</p>`
     +(x.v?`<div class="vscore"><span><small>${S.bpAway}</small><b>${esc(S.teams[x.v].n)}</b></span><b>${x.vs} : ${x.hs}</b><span><small>${S.bpHome}</small><b>${esc(S.teams[x.h].n)}</b></span></div><div class="vres">${resHtml(x)}</div>`:'')
     +(x.m?`<p class="memo vmemo">${esc(x.m)}</p>`:'')
@@ -309,7 +309,6 @@ function renderRec(){
   field('rpark').value=rPark;
   $('rst').textContent=rEdit?S.bpEdit:S.bpStamp;
   $('rstamp').innerHTML=bst(rH,{r:-8,cls:'md'});
-  $('rwill').textContent=S.bpWillStamp(`${nm.s} · ${S.teams[rH].n}`);
   $('rphmax').textContent=S.bpPhotoMax(PNUM);
   $('rphotos').innerHTML=rPh.map((s,i)=>`<span class="rph"><img src="${esc(s)}" alt="${esc(S.bpPhotoAlt(nm.s,i+1))}"><button type="button" data-rdel="${i}" aria-label="${esc(S.bpPhotoDel)}">×</button></span>`).join('')
     +(rPh.length+rBusy<PNUM?`<button class="radd" type="button" id="radd"${rBusy?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${rBusy?S.bpPhotoBusy:S.bpPhotoAdd}</button>`:'')

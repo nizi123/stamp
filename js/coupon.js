@@ -91,9 +91,9 @@ const usedMark=(d,cls='')=>`<svg class="umark ${cls}" viewBox="0 0 120 120" role
 function ticket(c,preview){
   const ex=expired(c),done=!!c.used||ex;
   const stub=done?`<b>${c.used?S.usedTag:S.expiredTag}</b><span>${md(c.used||c.u)}</span>`
-    :c.u?`<b>~${md(c.u)}</b><span>${S.dLeft(daysTo(c.u))}</span>`:`<b>${S.noEnd1}</b><span>${S.noEnd2}</span>`;
+    :c.u?`<b>${esc(S.validUntil(md(c.u)))}</b>${daysTo(c.u)<=7?`<span>${S.cLeft(daysTo(c.u))}</span>`:''}`:`<b>${S.noEnd}</b>`;
   const isNew=!preview&&!done&&toMe(c)&&c.at>shownSince;
-  const inner=`<span class="tkm"><b>${esc(c.n)}${isNew?'<i class="new">NEW</i>':''}</b>${!done&&c.b?`<span class="tkb">${esc(c.b)}</span>`:''}<span class="tkw">${esc(S.fromTo(nm(c.f),nm(other(c.f))))}</span></span><span class="tst">${stub}</span>${c.used?usedMark(c.used,'sm'):''}`;
+  const inner=`<span class="tkm"><b>${esc(c.n)}${isNew?`<i class="new">${S.cNew}</i>`:''}</b>${!done&&c.b?`<span class="tkb">${esc(c.b)}</span>`:''}<span class="tkw">${esc(S.fromTo(nm(c.f),nm(other(c.f))))}</span></span><span class="tst">${stub}</span>${c.used?usedMark(c.used,'sm'):''}`;
   return preview?`<div class="tk" style="--cc:${CC[c.c]}">${inner}</div>`
     :`<li><button class="tk${done?' past':''}" type="button" data-cid="${esc(c.id)}" style="--cc:${CC[c.c]}">${inner}</button></li>`;
 }
@@ -133,6 +133,7 @@ function renderCbox(){
     nw=mine.filter(c=>c.at>cSeen).length;
     sub=mine.length?S.cbHave(mine.length):S.cbNone;
   }
+  $('cbcnt').textContent=me?S.sheets(coupons.filter(c=>toMe(c)&&usable(c)).length):'';
   $('cbnew').textContent=nw?String(nw):'';
   $('cbox').setAttribute('aria-label',S.cbAria(sub,nw?S.cbNew(nw):''));
   if(cOpen)renderCv();
@@ -142,13 +143,13 @@ function renderCbox(){
 
 // 쿠폰함
 function renderCv(){
-  $('cvwho').innerHTML=me?`${esc(S.thisPhone(names[me]||S.me,otherName()))} · <u>${S.change}</u>`:'';
+  $('cvwho').innerHTML=me?`${esc(S.thisPhone(names[me]||S.me))} · <u>${S.change}</u>`:'';
   if(!me){$('ctabs').innerHTML='';$('cliveh').innerHTML='';$('clive').innerHTML='';$('cdoneh').innerHTML='';$('cdone').innerHTML='';return}
   /** @param {string} k @param {Coupon} c */
   const inTab=(k,c)=>k==='all'||(k==='me')===toMe(c);
   /** @type {[string,string][]} */
   const tabs=[['all',S.tabAll],['me',S.tabMine],['you',S.tabOther(otherName())]];
-  $('ctabs').innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${cTab===k}">${esc(l)} <small>${coupons.filter(c=>usable(c)&&inTab(k,c)).length}</small></button>`).join('');
+  $('ctabs').innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${cTab===k}">${esc(l)}</button>`).join('');
   const lv=coupons.filter(c=>usable(c)&&inTab(cTab,c)).sort(byDue),dn=coupons.filter(c=>!usable(c)&&inTab(cTab,c)).sort(byDone);
   $('cliveh').innerHTML=`${S.liveTitle}<span>${S.sheets(lv.length)}</span>`;
   $('clive').innerHTML=lv.length?lv.map(c=>ticket(c)).join(''):`<li><p class="empty">${esc(cTab==='me'?S.emptyMine(otherName()):cTab==='you'?S.emptyGiven(otherName()):S.emptyLive)}</p></li>`;
@@ -183,7 +184,7 @@ function renderC(){
   freshUse=null;
   const left=c.u?daysTo(c.u):0;
   $('cdl').innerHTML=`<dt>${S.validTitle}</dt><dd>${c.u?esc(S.validUntil(fullDate(c.u))):S.noEnd}${live&&c.u?` <span class="soon">· ${S.cLeft(left)}</span>`:''}</dd>`
-    +`<dt>${S.usedTitle}</dt><dd class="${c.used?'usd':'mt'}">${c.used?esc(S.withYear(c.used.slice(0,4),label(c.used))):ex?S.expiredTag:S.notYet}</dd>`;
+    +(c.used||ex?`<dt>${S.usedTitle}</dt><dd class="${c.used?'usd':'mt'}">${c.used?esc(S.withYear(c.used.slice(0,4),label(c.used))):S.expiredTag}</dd>`:'');
   $('cwhy').hidden=!c.w;
   $('cwhyh').textContent=S.whyBy(nm(c.f),fromMe);
   $('cwhyt').textContent=c.w;

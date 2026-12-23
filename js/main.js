@@ -43,7 +43,6 @@ $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 $('tdy').onclick=()=>{view={y:now.getFullYear(),m:now.getMonth()};render();const c=document.querySelector('.day.tdy');if(c){c.classList.add('ping');c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
 /** data-k(또는 data-<attr>) 값을 도장 종류로. 모르는 값이면 null @param {HTMLElement|null} b @param {string} [attr] */
 const kindAt=(b,attr='k')=>{const k=b?.dataset[attr]||'';return isKind(k)?k:null};
-$('chips').onclick=e=>{const k=kindAt(hit(e,'[data-k]'));if(k&&ready)pick(k)};
 $('tools').onclick=e=>{const k=kindAt(hit(e,'[data-k]'));if(k)pick(k)};
 $('hint').onclick=e=>{if(/** @type {Element} */(e.target).id==='drop'){hold=null;renderTray()}};
 $('grid').onclick=e=>{const c=hit(e,'[data-d]');if(!c?.dataset.d)return;hold&&ready?stamp(c.dataset.d,c):openDay(c.dataset.d)};

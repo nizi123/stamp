@@ -3,7 +3,7 @@
    PICTURE the month grid itself, filled with inky one-colour stamp impressions
    COLOUR pink ground, white paper, four ink colours (tomato, blue, berry, amber)
    TYPE Jua for titles and numbers + Gowun Dodum for text
-   LAYOUT phone: title, promise chips 2x2, calendar, log; stamp tray fixed at the bottom */
+   LAYOUT phone: title, quit card + shortcuts, calendar, log; stamp tray fixed at the bottom */
 :root{color-scheme:light dark;--bg:light-dark(#ffdfe7,#1c1320);--paper:light-dark(#ffffff,#2a1f2e);--ink:light-dark(#3a2030,#f7e8ef);--mute:light-dark(#8f6a7b,#bba3b0);--line:light-dark(#f4d6de,#3d2d42);--sun:light-dark(#e2405a,#ff7d92);--sat:light-dark(#3d6fd6,#8fb0ff);--c-eat:light-dark(#e4572e,#ff8058);--c-drink:light-dark(#2f6fdb,#7aa3ff);--c-tteok:light-dark(#d42a6a,#ff6c9d);--c-taxi:light-dark(#d98a00,#ffc23d);--c-quit:light-dark(#178a62,#4fd6a2);--c-ball:light-dark(#0f7c74,#4fd1c5);--wood:#c98a55;--wood2:#a8683a;--shadow:light-dark(rgba(90,30,55,.14),rgba(0,0,0,.45))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;touch-action:manipulation}
@@ -21,11 +21,11 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .yr:active{opacity:.6}
 .dday{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:4px 12px;background:var(--paper);border-radius:18px;padding:10px 14px;margin-bottom:10px;box-shadow:0 2px 0 var(--line);color:var(--c-quit)}
 .dday .imp{width:56px;height:56px}
-.dday .dl{display:block;color:var(--ink);font:400 15px Jua,sans-serif}
+.dday .dl{display:block;color:var(--ink);font:400 15px "Gowun Dodum",sans-serif}
 .dday .dl small{font:13px "Gowun Dodum",sans-serif;color:var(--mute);margin-left:6px}
 .dday b{display:block;font:400 clamp(28px,8vw,34px)/1.05 Jua,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .dgoal{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
-.dgoal strong{display:block;font:400 15px Jua,sans-serif;color:var(--ink)}
+.dgoal strong{display:block;font:400 15px "Gowun Dodum",sans-serif;color:var(--ink)}
 .dbar{display:block;width:96px;height:8px;border-radius:4px;background:var(--line);margin:6px 0 0 auto;overflow:hidden}
 .dbar i{display:block;height:100%;border-radius:4px;background:var(--c-quit)}
 .yv{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));transform:translateY(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.9,.3,1),visibility 0s .3s}
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .yvh{display:flex;align-items:center;gap:8px;padding:6px 0 12px}
 .yvh h2{flex:1;margin:0;font:400 clamp(30px,8vw,40px)/1.05 Jua,sans-serif;letter-spacing:-.02em}
 .ytot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.ytot div{background:var(--paper);border-radius:14px;padding:8px 6px;display:grid;justify-items:center;text-align:center;font:400 13px Jua,sans-serif;color:var(--mute)}
+.ytot div{background:var(--paper);border-radius:14px;padding:8px 6px;display:grid;justify-items:center;text-align:center;font:400 13px "Gowun Dodum",sans-serif;color:var(--mute)}
 .ytot .imp{width:34px;height:34px}
 .ytot b{font:400 17px Jua,sans-serif;color:var(--ink)}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .mini i.e{background:none}
 .mini i.fu{opacity:.45}
 .mini i.td{box-shadow:0 0 0 2px var(--ink)}
-.mcnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;font:400 13px Jua,sans-serif}
+.mcnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;font:400 13px "Gowun Dodum",sans-serif}
 .mcnt span{display:flex;align-items:center;gap:3px;white-space:nowrap}
 .mcnt .imp{width:17px;height:17px;flex:none}
 .mcnt .ov{color:var(--sun)}
@@ -55,39 +55,26 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media(min-width:760px){.months{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
 .nav{width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);box-shadow:0 2px 0 var(--line);font:22px Jua,sans-serif}
 .nav:active{transform:translateY(2px);box-shadow:none}
-.today{height:44px;border:0;border-radius:22px;padding:0 14px;background:var(--paper);box-shadow:0 2px 0 var(--line);font:15px Jua,sans-serif}
+.today{height:44px;border:0;border-radius:22px;padding:0 14px;background:var(--paper);box-shadow:0 2px 0 var(--line);font:400 15px "Gowun Dodum",sans-serif}
 .today{background:var(--ink);color:var(--paper);box-shadow:none}
 .today:active{transform:translateY(2px)}
 .day.ping{animation:ping 1.2s ease-out}
 @keyframes ping{0%,30%{background:color-mix(in srgb,var(--sun) 22%,transparent);border-radius:10px}100%{background:transparent;border-radius:10px}}
 .banner{display:none;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--paper);color:var(--mute);font-size:14px}
 .banner.on{display:block}
-.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.chip{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;border:0;border-radius:16px;background:var(--paper);padding:10px 12px;box-shadow:0 2px 0 var(--line)}
-.chip .imp{grid-row:span 2;width:44px;height:44px}
-.chip b{font:400 16px Jua,sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;word-break:keep-all;white-space:nowrap}
-.chip b span{white-space:nowrap}
-.chip .st{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chip.over{box-shadow:0 0 0 2px var(--sun)}
-.chip.over .st{color:var(--sun)}
-.pips{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-.pips i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}
-.pips i.f{background:currentColor;border-color:currentColor}
-.pips i.x{background:var(--sun);border-color:var(--sun)}
 .cal{background:var(--paper);border-radius:22px;padding:10px 8px 12px;box-shadow:0 3px 0 var(--line),0 12px 30px var(--shadow);touch-action:pan-y}
 .wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.wk span{text-align:center;font:400 14px Jua,sans-serif;color:var(--mute);padding:2px 0 6px}
+.wk span{text-align:center;font:400 14px "Gowun Dodum",sans-serif;color:var(--mute);padding:2px 0 6px}
 .wk span:first-child,.day.sun .dn{color:var(--sun)}
 .wk span:last-child,.day.sat .dn{color:var(--sat)}
 .day{position:relative;aspect-ratio:1/1.18;border:0;border-top:1px dashed var(--line);background:none;padding:0;border-radius:0}
 .day:disabled{cursor:default}
-.dn{position:absolute;left:5px;top:3px;font:400 14px Jua,sans-serif;line-height:1.3}
+.dn{position:absolute;left:5px;top:3px;font:400 14px "Gowun Dodum",sans-serif;line-height:1.3}
 .day.tdy .dn{background:var(--ink);color:var(--paper);border-radius:10px;padding:0 6px;left:2px}
-.inks{position:absolute;inset:18px 2px 2px;display:grid;place-items:center}
-.inks.n2,.inks.n3,.inks.n4{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:0}
-.inks .imp{width:min(100%,46px);height:auto;aspect-ratio:1}
-.inks.n2 .imp,.inks.n3 .imp,.inks.n4 .imp{width:min(112%,30px);margin:-3%}
-.more{position:absolute;right:2px;bottom:0;font:13px Jua,sans-serif;color:var(--mute)}
+.inks{position:absolute;inset:20px 2px 4px;display:flex;align-items:center;justify-content:center}
+.inks .imp{width:30px;height:30px}
+.inks .imp+.imp{margin-left:-8px}
+.more{position:absolute;right:4px;bottom:2px;font:400 12px "Gowun Dodum",sans-serif;color:var(--mute)}
 .imp{display:block;transform:rotate(var(--r,0deg));overflow:visible}
 .imp.fresh{animation:land .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes land{0%{transform:rotate(var(--r)) scale(1.5);opacity:0}100%{transform:rotate(var(--r)) scale(1);opacity:1}}
@@ -96,19 +83,19 @@ body.holding .day:not(:disabled):hover,body.holding .day:not(:disabled):focus-vi
 .log h2{font:400 22px Jua,sans-serif;margin:22px 4px 8px}
 .log ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .log li button{display:grid;grid-template-columns:52px 40px minmax(0,1fr);gap:10px;align-items:center;width:100%;border:0;background:var(--paper);border-radius:14px;padding:8px 12px;text-align:left}
-.log .ld{font:400 15px Jua,sans-serif;white-space:nowrap}
+.log .ld{font:400 15px "Gowun Dodum",sans-serif;white-space:nowrap}
 .log .imp{width:40px;height:40px}
 .log .lm{font-size:15px;overflow-wrap:anywhere}
 .log .lm em{font-style:normal;color:var(--mute)}
 .empty{color:var(--mute);background:var(--paper);border-radius:14px;padding:14px;margin:0}
 .tray{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(transparent,var(--bg) 26%);padding:18px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
-.hint{width:max-content;max-width:min(540px,100%);margin:0 auto 6px;min-height:40px;padding:2px 6px 2px 14px;border-radius:20px;background:var(--paper);box-shadow:0 2px 0 var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font:400 15px Jua,sans-serif;text-align:center}
-.hint button{border:0;border-radius:18px;background:var(--ink);color:var(--paper);padding:6px 12px;min-height:36px;font:14px Jua,sans-serif}
+.hint{width:max-content;max-width:min(540px,100%);margin:0 auto 6px;min-height:40px;padding:2px 6px 2px 14px;border-radius:20px;background:var(--paper);box-shadow:0 2px 0 var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font:400 15px "Gowun Dodum",sans-serif;text-align:center}
+.hint button{border:0;border-radius:18px;background:var(--ink);color:var(--paper);padding:6px 12px;min-height:36px;font:400 14px "Gowun Dodum",sans-serif}
 .tools{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--paper);border-radius:22px 22px 18px 18px;padding:6px 6px 8px;box-shadow:0 -2px 0 var(--line),0 8px 24px var(--shadow)}
 .tool{position:relative;border:0;background:none;padding:0 0 2px;display:grid;justify-items:center;min-height:96px}
 .tool svg{width:60px;height:70px;transition:transform .22s cubic-bezier(.3,1.5,.5,1),filter .22s;filter:drop-shadow(0 3px 0 var(--shadow))}
 .tool .pad{position:absolute;bottom:22px;width:56px;height:12px;border-radius:50%;background:currentColor;opacity:.3}
-.tool span{font:400 14px Jua,sans-serif;position:relative;white-space:nowrap}
+.tool span{font:400 14px "Gowun Dodum",sans-serif;position:relative;white-space:nowrap}
 .tool[aria-pressed=true] svg{transform:translateY(-20px) rotate(-10deg);filter:drop-shadow(0 16px 6px var(--shadow))}
 .tool[aria-pressed=true] .pad{opacity:.55}
 .tool:disabled{opacity:.45}
@@ -136,7 +123,7 @@ body.holding .day:not(:disabled):hover,body.holding .day:not(:disabled):focus-vi
 .qtop b{font:400 40px/1 Jua,sans-serif;letter-spacing:-.02em}
 .qtop span{color:var(--mute);font-size:14px}
 .ms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
-.ms li{font:400 14px Jua,sans-serif;padding:5px 10px;border-radius:14px;border:1.5px solid var(--line);color:var(--mute)}
+.ms li{font:400 14px "Gowun Dodum",sans-serif;padding:5px 10px;border-radius:14px;border:1.5px solid var(--line);color:var(--mute)}
 .ms li.ok{background:var(--c-quit);border-color:var(--c-quit);color:var(--paper)}
 .ms li.nx{border-color:var(--c-quit);color:var(--c-quit)}
 .giveup{width:100%;min-height:50px;border:1.5px solid var(--sun);border-radius:16px;background:none;color:var(--sun);font:400 17px Jua,sans-serif}
@@ -166,17 +153,17 @@ body.holding .day:not(:disabled):hover,body.holding .day:not(:disabled):focus-vi
 .hearts span:nth-child(2){animation-delay:.15s}
 @keyframes beat{0%,100%{transform:scale(1)}40%{transform:scale(1.3)}}
 #chok{grid-column:1/-1;background:var(--c-quit);color:var(--paper)}
-.del{border:0;background:none;color:var(--sun);font:14px Jua,sans-serif;min-height:36px;padding:0 4px}
+.del{border:0;background:none;color:var(--sun);font:400 14px "Gowun Dodum",sans-serif;min-height:36px;padding:0 4px}
 textarea{width:100%;min-height:64px;resize:vertical;font:16px/1.45 "Gowun Dodum",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
 textarea:focus{outline:2px solid var(--ink);outline-offset:0}
-.add{margin:12px 0 4px;font:400 15px Jua,sans-serif;color:var(--mute)}
+.add{margin:12px 0 4px;font:400 15px "Gowun Dodum",sans-serif;color:var(--mute)}
 .adds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.adds button{border:1.5px solid var(--line);background:none;border-radius:14px;padding:6px 2px;display:grid;justify-items:center;font:13px Jua,sans-serif;min-height:64px}
+.adds button{border:1.5px solid var(--line);background:none;border-radius:14px;padding:6px 2px;display:grid;justify-items:center;font:400 13px "Gowun Dodum",sans-serif;min-height:64px}
 .adds .imp{width:34px;height:34px}
 .done{width:100%;margin-top:14px;min-height:50px;border:0;border-radius:16px;background:var(--ink);color:var(--paper);font:400 18px Jua,sans-serif}
 .toast{position:fixed;left:50%;bottom:calc(160px + env(safe-area-inset-bottom,0px));z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:var(--ink);color:var(--paper);border-radius:18px;padding:10px 10px 10px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px);font-size:15px}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{border:0;border-radius:12px;background:var(--paper);color:var(--ink);padding:6px 10px;font:14px Jua,sans-serif;white-space:nowrap;min-height:36px}
+.toast button{border:0;border-radius:12px;background:var(--paper);color:var(--ink);padding:6px 10px;font:400 14px "Gowun Dodum",sans-serif;white-space:nowrap;min-height:36px}
 .toast button:empty{display:none}
 .share{display:block;width:100%;margin:16px 0 0;min-height:48px;border:1.5px dashed var(--mute);border-radius:16px;background:none;color:var(--mute);font:400 16px Jua,sans-serif}
 .setup{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
@@ -188,17 +175,19 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 .setup form{display:grid;gap:8px;margin:0 0 22px}
 .setup input{width:100%;min-height:50px;font:16px "Gowun Dodum",sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
 .setup input:focus{outline:2px solid var(--ink)}
-.setup .or{font:400 15px Jua,sans-serif;color:var(--mute);margin:0 0 8px}
+.setup .or{font:400 15px "Gowun Dodum",sans-serif;color:var(--mute);margin:0 0 8px}
 .setup .ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
 .setup .err{color:var(--sun);font-size:14px;margin:0;min-height:1.4em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(min-width:600px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.chip{grid-template-columns:minmax(0,1fr);justify-items:start}.chip .imp{grid-row:auto}.chip b{width:100%}}
 /* 쿠폰북 */
-.hbtns{grid-row:1;grid-column:1/-1;justify-self:end;display:flex;align-items:center;gap:6px}
-.cpn{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:0;border-radius:18px;padding:0 12px 0 10px;background:var(--paper);box-shadow:0 2px 0 var(--line);font:400 14px Jua,sans-serif;color:var(--ink)}
-.cpn svg{width:22px;height:22px;color:var(--c-tteok)}
-.cpn:active{transform:translateY(2px);box-shadow:none}
-.cbn{min-width:20px;height:20px;border-radius:10px;padding:0 6px;background:#c0263f;color:#fff;font:400 12px/20px Jua,sans-serif;text-align:center}
+/* 금연 카드 옆 바로가기 카드 (야구장, 쿠폰함) */
+.quick{display:grid;grid-template-columns:minmax(0,1fr) 80px 80px;gap:8px;margin-bottom:12px}
+.cpn{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:0;border:var(--hair);border-radius:var(--r);padding:14px 12px 12px;background:var(--paper);font:400 12px "Gowun Dodum",sans-serif;color:var(--mute);text-align:left}
+.cpn:active{transform:translateY(2px)}
+#bpbt{display:contents}
+.qn{font:400 22px/1.2 Jua,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.qn:empty{display:none}
+.cbn{position:absolute;top:10px;right:10px;min-width:16px;height:16px;border-radius:8px;padding:0 4px;background:var(--sun);color:#fff;font:400 11px/16px "Gowun Dodum",sans-serif;text-align:center}
 .cbn:empty{display:none}
 .cv{padding-bottom:0}
 .cvin{max-width:560px;min-height:100%;margin:0 auto;display:flex;flex-direction:column}
@@ -209,7 +198,7 @@ textarea:focus{outline:2px solid var(--ink);outline-offset:0}
 .cvwho u{text-underline-offset:2px}
 .ctabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--paper);border-radius:16px;padding:4px;box-shadow:0 2px 0 var(--line)}
 .ctabs:empty{display:none}
-.ctabs button{min-height:44px;border:0;border-radius:12px;background:none;font:400 15px Jua,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.ctabs button{min-height:44px;border:0;border-radius:12px;background:none;font:400 15px "Gowun Dodum",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .ctabs small{font:13px "Gowun Dodum",sans-serif}
 .ctabs [aria-selected=true]{background:var(--ink);color:var(--paper)}
 .ch{font:400 18px Jua,sans-serif;margin:16px 4px 8px;display:flex;justify-content:space-between}
@@ -226,11 +215,11 @@ button.tk:active{transform:translateY(2px)}
 .tkw{font-size:13px;color:var(--mute)}
 .tst{display:grid;place-content:center;text-align:center;border-left:2px dashed rgba(255,255,255,.7);color:#fff;background:var(--cc);padding:8px 4px}
 .tst b{font:400 17px/1.2 Jua,sans-serif}
-.tst span{font:400 13px Jua,sans-serif}
+.tst span{font:400 13px "Gowun Dodum",sans-serif}
 .tk.past{box-shadow:none}
 .tk.past .tkm{color:var(--mute)}
 .tk.past .tst{background:color-mix(in srgb,var(--line) 55%,var(--paper));color:var(--mute);border-left-color:var(--line)}
-.new{font:400 11px/1.7 Jua,sans-serif;font-style:normal;color:#fff;background:#c0263f;border-radius:8px;padding:0 6px}
+.new{font:400 11px/1.7 "Gowun Dodum",sans-serif;font-style:normal;color:#fff;background:#c0263f;border-radius:8px;padding:0 6px}
 .umark{display:block;color:var(--sun);overflow:visible}
 .tk .umark{position:absolute;right:100px;top:50%;width:60px;height:60px;margin-top:-30px;transform:rotate(-14deg);opacity:.85}
 .umark.sm .ud{display:none}
@@ -244,7 +233,6 @@ button.tk:active{transform:translateY(2px)}
 .csh .tk{box-shadow:0 0 0 1.5px var(--line)}
 .ctk{position:relative;border-radius:18px;box-shadow:0 2px 0 var(--line)}
 .ctkt{display:grid;gap:2px;background:var(--cc);color:#fff;padding:16px 18px 18px;border-radius:18px 18px 0 0}
-.ctkt small{font:400 13px Jua,sans-serif;letter-spacing:.08em}
 .ctkt b{font:400 30px/1.15 Jua,sans-serif;overflow-wrap:anywhere}
 .ctkt span{font-size:14px}
 .ctkb{position:relative;min-height:56px;border-top:2px dashed var(--line);background:color-mix(in srgb,var(--bg) 35%,var(--paper));padding:14px 18px 16px;border-radius:0 0 18px 18px;overflow-wrap:anywhere;white-space:pre-line}
@@ -266,12 +254,12 @@ button.tk:active{transform:translateY(2px)}
 .cnote:empty{display:none}
 .soft{background:var(--line);color:var(--ink);margin-top:10px}
 .cdel{display:block;margin:6px auto 0}
-.fl{display:grid;gap:4px;margin-top:12px;font:400 15px Jua,sans-serif}
+.fl{display:grid;gap:4px;margin-top:12px;font:400 15px "Gowun Dodum",sans-serif}
 .fl input,.wrow input{width:100%;min-height:48px;font:16px "Gowun Dodum",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
 .fl input:focus,.wrow input:focus{outline:2px solid var(--ink);outline-offset:0}
 .fl small{font:13px "Gowun Dodum",sans-serif;color:var(--mute)}
 .pers{display:flex;flex-wrap:wrap;gap:6px}
-.pers button{min-height:40px;padding:0 13px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);font:400 14px Jua,sans-serif}
+.pers button{min-height:40px;padding:0 13px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);font:400 14px "Gowun Dodum",sans-serif}
 .pers [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .sws{display:flex;gap:12px;padding:4px 0}
 .sws button{width:36px;height:36px;border-radius:50%;border:0;background:var(--cc)}
@@ -279,7 +267,7 @@ button.tk:active{transform:translateY(2px)}
 .wsub{margin:-4px 0 14px;color:var(--mute);font-size:14px}
 .wrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--cc);color:#fff;font:400 20px Jua,sans-serif}
-.mep{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--paper);font:400 15px Jua,sans-serif;white-space:nowrap}
+.mep{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--paper);font:400 15px "Gowun Dodum",sans-serif;white-space:nowrap}
 .mep[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 @media(prefers-reduced-motion:reduce){.vpic.fresh .bst{animation:none}.cfb,.hearts span{animation:none}.fly{display:none}.imp.fresh{animation:none}.tool svg,.sheet,.toast,.yv,.yv.on{transition:none}#cmark .umark.fresh{animation:none}}
 @media(max-width:380px){.dday{grid-template-columns:48px minmax(0,1fr)}.dday .imp{width:48px;height:48px}.dgoal{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.dgoal strong{display:inline}.dbar{margin:0;flex:1}}
@@ -291,15 +279,12 @@ button.tk:active{transform:translateY(2px)}
 .bsn>b{grid-row:span 2;font:400 34px/1 Jua,sans-serif;color:var(--c-ball)}
 .bsn>b small{font-size:20px;color:var(--mute)}
 .bsn>span{font-size:13px;color:var(--mute)}
-.bsn strong{font:400 14px Jua,sans-serif;color:var(--ink)}
-.bbar{display:flex;gap:4px}
-.bbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
-.bbar i.f{background:var(--c-ball)}
-.bfans{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;border-top:1px dashed var(--line);padding-top:8px;font:400 13px Jua,sans-serif}
+.bsn strong{font:400 14px "Gowun Dodum",sans-serif;color:var(--ink)}
+.bfans{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;border-top:1px dashed var(--line);padding-top:8px;font:400 13px "Gowun Dodum",sans-serif}
 .bfans>span{display:inline-flex;align-items:center;gap:5px}
 .bfans em{font-style:normal;color:var(--mute)}
 .bfans p{flex:1;margin:0;font:13px "Gowun Dodum",sans-serif;color:var(--mute)}
-.bfans button{margin-left:auto;min-height:36px;border:0;background:none;padding:0 2px;font:400 13px Jua,sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:2px}
+.bfans button{margin-left:auto;min-height:36px;border:0;background:none;padding:0 2px;font:400 13px "Gowun Dodum",sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:2px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--cc);flex:none}
 .btabs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
 .bmapw{position:relative;background:var(--paper);border-radius:22px;box-shadow:0 3px 0 var(--line);padding:2px 4px;overflow:hidden}
@@ -310,16 +295,15 @@ button.tk:active{transform:translateY(2px)}
 .capc{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 3}
 .lead{stroke:var(--mute);stroke-width:1.2;opacity:.6}
 .pdot{fill:var(--ink)}
-.capbox{position:absolute;left:1.7%;top:32.4%;width:34.6%;height:40.4%;box-sizing:border-box;border:1.4px dashed var(--ink);border-radius:14px;background:var(--paper);font:400 13px Jua,sans-serif;text-align:center;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1px}
+.capbox{position:absolute;left:1.7%;top:32.4%;width:34.6%;height:40.4%;box-sizing:border-box;border:1.4px dashed var(--ink);border-radius:14px;background:var(--paper);font:400 13px "Gowun Dodum",sans-serif;text-align:center;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1px}
 .bpk{position:absolute;width:64px;margin:-23px 0 0 -32px;display:grid;justify-items:center;border:0;background:none;padding:0;color:var(--ink)}
 .bpk:active .bstw{transform:scale(.92)}
 .bstw{position:relative;display:block;width:46px;height:46px}
-.bpl{font:400 12px/1.4 Jua,sans-serif;white-space:nowrap}
+.bpl{font:400 12px/1.4 "Gowun Dodum",sans-serif;white-space:nowrap}
 .bpk.off .bpl{color:var(--mute)}
 .bflag{white-space:nowrap;font:400 11px/16px Jua,sans-serif;color:#fff;background:var(--cc);border-radius:8px;padding:0 7px}
 .bpk .bflag{position:absolute;top:-19px}
 .bcnt{position:absolute;right:-8px;top:-5px;min-width:18px;height:18px;border-radius:9px;background:#0f7c74;color:#fff;font:400 11px/18px Jua,sans-serif;text-align:center;padding:0 3px;box-sizing:border-box}
-.bleg{position:absolute;right:14px;bottom:10px;margin:0;font-size:12px;line-height:1.4;color:var(--mute);text-align:right}
 .bst{--s:46px;position:relative;display:block;width:var(--s);height:var(--s);flex:none;box-sizing:border-box;border-radius:50%;background:#fff;border:2.6px solid var(--tc);transform:rotate(var(--r))}
 .bst::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1px dashed var(--tc)}
 .bst img{position:absolute;left:8%;top:8%;width:84%;height:84%;object-fit:contain}
@@ -333,9 +317,9 @@ button.tk:active{transform:translateY(2px)}
 .blist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .bli{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;border:0;text-align:left;background:var(--paper);border-radius:14px;padding:6px 12px;box-shadow:0 2px 0 var(--line);color:var(--ink)}
 .blm{min-width:0;display:grid}
-.blm b{font:400 15px/1.3 Jua,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blm b{font:400 15px/1.3 "Gowun Dodum",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .blm span{font-size:12px;color:var(--mute)}
-.bls{font:400 13px Jua,sans-serif;text-align:right;max-width:120px}
+.bls{font:400 13px "Gowun Dodum",sans-serif;text-align:right;max-width:120px}
 .bli.off .bls{color:var(--mute)}
 .bsh select{width:100%;min-height:48px;font:400 16px Jua,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 8px}
 .bsh select:focus{outline:2px solid var(--ink);outline-offset:0}
@@ -349,12 +333,12 @@ button.tk:active{transform:translateY(2px)}
 .rph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--bg)}
 .rph img{display:block;width:100%;height:100%;object-fit:cover}
 .rph button{position:absolute;right:4px;top:4px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(58,32,48,.75);color:#fff;font:16px/30px Jua,sans-serif;padding:0}
-.radd{aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 40%,var(--paper));display:grid;place-content:center;justify-items:center;gap:2px;font:400 13px Jua,sans-serif;color:var(--mute);padding:4px}
+.radd{aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 40%,var(--paper));display:grid;place-content:center;justify-items:center;gap:2px;font:400 13px "Gowun Dodum",sans-serif;color:var(--mute);padding:4px}
 .radd svg{width:26px;height:26px}
 .rslot{aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;opacity:.5}
 .rgame{display:grid;gap:6px;background:color-mix(in srgb,var(--bg) 45%,var(--paper));border-radius:16px;padding:8px 10px}
 .gt{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px}
-.gt>span:first-child{font:400 12px Jua,sans-serif;color:var(--mute)}
+.gt>span:first-child{font:400 12px "Gowun Dodum",sans-serif;color:var(--mute)}
 .gt select{min-height:42px;background:var(--paper)}
 .gt>b{font:400 18px Jua,sans-serif}
 .stp{display:flex;align-items:center;gap:2px}
@@ -366,13 +350,13 @@ button.tk:active{transform:translateY(2px)}
 .rival{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font:400 16px Jua,sans-serif}
 .rtag{font:400 12px/20px Jua,sans-serif;color:var(--paper);background:var(--ink);border-radius:10px;padding:0 8px}
 .pres{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.pres>span{display:inline-flex;align-items:center;gap:5px;min-height:30px;border-radius:12px;background:var(--paper);padding:0 10px;font:400 14px Jua,sans-serif}
+.pres>span{display:inline-flex;align-items:center;gap:5px;min-height:30px;border-radius:12px;background:var(--paper);padding:0 10px;font:400 14px "Gowun Dodum",sans-serif}
 .pres b{font-weight:400}
 .rw{color:light-dark(#13785a,#5fd6a2)}.rl{color:var(--sun)}.rd,.rx{color:var(--mute)}
 .vsub{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
 .sheet .vh h3{margin:0 0 2px}
 .vchips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;padding-bottom:2px}
-.vchips button{flex:none;min-height:40px;border:0;border-radius:20px;padding:0 16px;background:var(--bg);font:400 15px Jua,sans-serif;color:var(--ink)}
+.vchips button{flex:none;min-height:40px;border:0;border-radius:20px;padding:0 16px;background:var(--bg);font:400 15px "Gowun Dodum",sans-serif;color:var(--ink)}
 .vchips [aria-selected=true]{background:var(--ink);color:var(--paper)}
 .vpic{position:relative;margin:12px 0 44px;border-radius:18px;background:color-mix(in srgb,var(--c-ball) 12%,var(--paper))}
 .vpics{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px}
@@ -381,12 +365,11 @@ button.tk:active{transform:translateY(2px)}
 .vload{display:grid;place-items:center;height:min(62vw,300px);color:var(--mute);font-size:14px}
 .vnone{height:92px}
 .vst{position:absolute;right:12px;bottom:-40px;display:grid;justify-items:center}
-.vdp{margin-top:-10px;position:relative;font:400 13px/20px Jua,sans-serif;color:#fff;background:var(--tc);border-radius:10px;padding:0 10px;transform:rotate(-4deg)}
 .vpic.fresh .bst{animation:bstin .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bstin{0%{transform:rotate(var(--r)) scale(1.7);opacity:0}100%{transform:rotate(var(--r)) scale(1);opacity:1}}
-.vdate{margin:0 0 10px;font:400 15px Jua,sans-serif;color:var(--mute)}
+.vdate{margin:0 0 10px;font:400 15px "Gowun Dodum",sans-serif;color:var(--mute)}
 .vscore{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;background:var(--bg);border-radius:16px;padding:10px 12px;text-align:center}
-.vscore small{display:block;font:400 12px Jua,sans-serif;color:var(--mute)}
+.vscore small{display:block;font:400 12px "Gowun Dodum",sans-serif;color:var(--mute)}
 .vscore span b{font:400 19px Jua,sans-serif}
 .vscore>b{font:400 34px/1 Jua,sans-serif;white-space:nowrap}
 .vres{margin:10px 0}
@@ -395,7 +378,7 @@ button.tk:active{transform:translateY(2px)}
 .vres .rival{justify-content:flex-start;margin-bottom:6px}
 .vmemo{margin:10px 0 0}
 .vact{display:flex;gap:16px;align-items:center;margin-top:10px}
-.vact button{min-height:40px;border:0;background:none;padding:0 2px;font:400 14px Jua,sans-serif;color:var(--mute)}
+.vact button{min-height:40px;border:0;background:none;padding:0 2px;font:400 14px "Gowun Dodum",sans-serif;color:var(--mute)}
 .vact .del{color:var(--sun)}
 .frow{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:12px;background:var(--bg);border-radius:18px;padding:10px 12px;margin-bottom:10px}
 .frow label{display:grid;gap:4px}
@@ -405,5 +388,73 @@ button.tk:active{transform:translateY(2px)}
 .frow small:empty{display:none}
 .frules{margin:4px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}
 #bpd:empty{display:none}
-.bpd{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--bg);padding:6px 12px;margin-bottom:10px;font:400 15px Jua,sans-serif;color:var(--ink);text-align:left}
+.bpd{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--bg);padding:6px 12px;margin-bottom:10px;font:400 15px "Gowun Dodum",sans-serif;color:var(--ink);text-align:left}
 .bpd .imp{width:34px;height:34px;flex:none}
+
+/* ===== 정돈 (2026-12): 얇은 선, 테두리 버튼, 한 줄 머리글 =====
+   큰 글씨는 주아, 작은 글씨는 고운돋움. 카드 모서리 --r, 바깥 여백 20, 카드 사이 12 */
+:root{--r:20px;--hair:1px solid var(--line);--soft:0 10px 30px light-dark(rgba(80,40,45,.08),rgba(0,0,0,.35))}
+body{letter-spacing:-.005em}
+.app{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* 머리글: 제목 왼쪽, 달 넘기기 오른쪽. 오늘 버튼은 다른 달을 볼 때만 */
+.top{display:flex;align-items:flex-end;gap:6px;padding:12px 0 20px}
+.ttlw{flex:1;min-width:0;gap:0}
+.yr{min-height:28px;padding:0;font:400 15px Jua,sans-serif;color:var(--mute)}
+.top h1{font:400 30px/1.15 Jua,sans-serif;letter-spacing:-.03em}
+.nav,.today{height:36px;box-shadow:none;background:transparent;border:var(--hair);color:var(--ink)}
+.top .nav,.top .today{margin-bottom:2px}
+.top .nav{width:36px;border-radius:18px;font:400 18px/1 "Gowun Dodum",sans-serif;padding:0}
+.top .today{border-radius:18px;padding:0 14px;font:400 13px "Gowun Dodum",sans-serif}
+.top .today[hidden]{display:none}
+
+/* 금연 카드 */
+.dday,.dday:active{margin:0;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;align-items:start;gap:0 10px;padding:14px 14px 12px;background:var(--paper);border:var(--hair);box-shadow:none;border-radius:var(--r);transform:none}
+.dday .imp{width:34px;height:34px;grid-row:1/3}
+.dday .dl{font:400 12px "Gowun Dodum",sans-serif;color:var(--mute);letter-spacing:.02em}
+.dday .dl small{display:none}
+.dday b{font:400 26px/1.2 Jua,sans-serif;margin-top:2px;letter-spacing:-.01em;color:var(--ink)}
+.dgoal{grid-column:2;text-align:left;font:400 12px "Gowun Dodum",sans-serif;color:var(--mute);margin-top:2px}
+.dgoal strong{display:inline;font:400 12px "Gowun Dodum",sans-serif;color:var(--ink);margin-right:4px}
+.dday.rest .dgoal strong{display:inline-block;padding:4px 10px;border-radius:14px;color:var(--paper)}
+.dbar{width:auto;height:6px;border-radius:3px;margin:10px 0 0}
+.dbar i{border-radius:3px}
+
+/* 달력 */
+.cal{background:var(--paper);border:var(--hair);box-shadow:none;border-radius:var(--r);padding:10px 8px 12px}
+.wk span{font:400 12px "Gowun Dodum",sans-serif;letter-spacing:.06em;color:var(--mute);padding:4px 0 8px}
+.day{border-top:var(--hair)}
+.dn{font:400 14px/1.3 Jua,sans-serif;left:6px;top:3px}
+.day.tdy .dn{background:var(--sun);color:#fff;border-radius:11px;padding:0 6px;left:3px}
+.log h2{font:400 20px Jua,sans-serif}
+
+/* 아래 도장 막대: 나무 도장 밑에 이름, 그 밑에 이번 달 쓴 만큼 채워지는 점 */
+.tray{background:linear-gradient(transparent,var(--bg) 26px);padding-top:30px}
+.hint{width:auto;max-width:520px;margin:0 auto;min-height:0;border-radius:0;background:none;box-shadow:none;font:400 12.5px "Gowun Dodum",sans-serif;color:var(--mute);padding:0 0 8px}
+.tools{max-width:520px;border-radius:26px;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px);border:var(--hair);box-shadow:var(--soft);padding:10px 8px 8px}
+.tool{min-height:0;padding:0 0 2px}
+.tool .pad{bottom:36px}
+.tool span{font:400 13px "Gowun Dodum",sans-serif}
+.tool .pips{display:flex;gap:3px;justify-content:center;margin-top:4px}
+.tool .pips i{width:7px;height:7px;border-radius:50%;border:1.3px solid var(--line)}
+.tool .pips i.f{background:currentColor;border-color:currentColor}
+.tool .pips i.x{background:var(--sun);border-color:var(--sun)}
+
+/* 1년·쿠폰함·야구장 화면 공통: 머리글, 밑줄 탭, 아래 큰 버튼 */
+.yvh h2{font:400 28px/1.15 Jua,sans-serif;letter-spacing:-.03em}
+.yvh .today,.cvin .today{height:36px;min-height:36px;padding:0 14px;border-radius:18px;background:transparent;border:var(--hair);color:var(--ink);box-shadow:none;font:400 13px "Gowun Dodum",sans-serif}
+.yvh .nav{width:36px;height:36px;border-radius:18px;font-size:18px}
+.ctabs{background:transparent;box-shadow:none;border-bottom:var(--hair);border-radius:0;padding:0;gap:0}
+.ctabs button{min-height:40px;border-radius:0;font:400 14px "Gowun Dodum",sans-serif;color:var(--mute);background:none!important;box-shadow:none!important}
+.ctabs [aria-selected=true]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--ink)!important}
+.done,.cgive,#bgo,#rsave,#fsave{background:var(--ink);color:var(--paper);border-radius:999px;font:400 15px "Gowun Dodum",sans-serif;letter-spacing:.02em;box-shadow:none;min-height:52px}
+
+/* 쿠폰: 쿠폰 색은 왼쪽 띠와 날짜 글씨에만 */
+.tk{border:var(--hair);box-shadow:inset 4px 0 0 var(--cc);border-radius:16px}
+.tk.past{box-shadow:inset 4px 0 0 var(--line)}
+.tst,.tk.past .tst{background:transparent;color:var(--cc);border-left:1.5px dashed var(--line)}
+.tk.past .tst{color:var(--mute)}
+.tst b{font:400 15px/1.3 Jua,sans-serif}
+.tst span{font:400 12px "Gowun Dodum",sans-serif;color:var(--mute)}
+.tk::before,.tk::after{box-shadow:0 0 0 1px var(--line)}
+.cvin .tk::before,.cvin .tk::after{background:var(--bg)}
