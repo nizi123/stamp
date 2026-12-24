@@ -52,6 +52,8 @@ let fansRef=null;
 const photoCache={};
 /** @type {Set<string>} 불러오는 중인 방문 */
 const photoLoading=new Set();
+/** @type {Set<string>} 사진을 못 불러온 방문. 방문 기록을 다시 열면 한 번 더 불러 본다 */
+const photoFailed=new Set();
 let bOpen=false,vOpen=false,recOpen=false,fansOpen=false;
 /** @type {'map'|'list'} */
 let bTab='map';
@@ -128,8 +130,8 @@ function ballBoot(rd){
     return;
   }
   visitCol=rd.collection('visits');photoCol=rd.collection('photos');fansRef=rd.collection('meta').doc('fans');
-  visitCol.onSnapshot(/** @param {any} s */s=>{visits=s.docs.map(/** @param {any} x */x=>cleanVisit({...x.data(),id:x.id})).filter(isVisit);render()},()=>{});
-  fansRef.onSnapshot(/** @param {any} s */s=>{if(s.exists){fans=cleanFans(s.data());render()}},()=>{});
+  visitCol.onSnapshot(/** @param {any} s */s=>{visits=s.docs.map(/** @param {any} x */x=>cleanVisit({...x.data(),id:x.id})).filter(isVisit);render()},loadPartFail);
+  fansRef.onSnapshot(/** @param {any} s */s=>{if(s.exists){fans=cleanFans(s.data());render()}},loadPartFail);
 }
 /** 방문 한 번 저장. ph를 주면 사진도 바꾼다 @param {Visit} x @param {string[]|null} ph */
 async function putVisit(x,ph){
@@ -146,11 +148,11 @@ async function putVisit(x,ph){
 function dropPhotos(id){
   delete photoCache[id];
   if(!photoCol){try{localStorage.removeItem(PK+id)}catch(e){}return}
-  [0,1,2].forEach(i=>Promise.resolve(photoCol.doc(id+'-'+i).delete()).catch(()=>{}));
+  Promise.all([0,1,2].map(i=>photoCol.doc(id+'-'+i).delete())).catch(()=>toast(S.delFail));
 }
 /** 사진은 볼 때 불러온다 @param {Visit} x */
 function loadPhotos(x){
-  if(!x.n||photoCache[x.id]||photoLoading.has(x.id))return;
+  if(!x.n||photoCache[x.id]||photoLoading.has(x.id)||photoFailed.has(x.id))return;
   /** @param {unknown} s */
   const ok=s=>typeof s==='string'&&s.startsWith('data:image/jpeg;base64,');
   if(!photoCol){
@@ -160,7 +162,7 @@ function loadPhotos(x){
   photoLoading.add(x.id);
   Promise.all(Array.from({length:x.n},(_,i)=>photoCol.doc(x.id+'-'+i).get()))
     .then(/** @param {any[]} ds */ds=>{photoCache[x.id]=ds.map(d=>d.exists?d.data().s:'').filter(ok)})
-    .catch(()=>{})
+    .catch(()=>{photoFailed.add(x.id);toast(S.bpPhotoLoadFail)})
     .finally(()=>{photoLoading.delete(x.id);if(vOpen)renderVisit();if(recOpen&&rEdit===x.id&&!rPhTouched){rPh=(photoCache[x.id]||[]).slice();renderRec()}});
 }
 /** 사진을 긴 쪽 1280px 이하 JPEG로 줄인다. PMAX보다 크면 더 줄인다 @param {File} f @returns {Promise<string>} */
@@ -243,7 +245,7 @@ function tapPark(p){if(parkVisits(p).length)openVisit(p);else openRec(p)}
 function openVisit(p,id){
   const pv=parkVisits(p);if(!pv.length)return;
   vPark=p;vSel=id&&pv.some(x=>x.id===id)?id:pv[pv.length-1].id;
-  vOpen=true;renderVisit();syncBVeil();$('vsheet').classList.add('on');$('vsheet').scrollTop=0;
+  photoFailed.clear();vOpen=true;renderVisit();syncBVeil();$('vsheet').classList.add('on');$('vsheet').scrollTop=0;
 }
 function closeVisit(){vOpen=false;$('vsheet').classList.remove('on');syncBVeil()}
 function renderVisit(){
@@ -252,7 +254,7 @@ function renderVisit(){
   vSel=x.id;loadPhotos(x);
   const nm=S.parks[vPark],hw=homeOf(vPark),[y,m,d]=x.d.split('-').map(Number);
   const ph=photoCache[x.id],fresh=freshV===x.id;freshV=null;
-  const pics=x.n&&!ph?`<div class="vload">${S.bpPhotoLoad}</div>`
+  const pics=x.n&&!ph?`<div class="vload">${photoFailed.has(x.id)?S.bpPhotoLoadFail:S.bpPhotoLoad}</div>`
     :ph&&ph.length?`<div class="vpics${ph.length>1?' many':''}">${ph.map((s,i)=>`<img src="${esc(s)}" alt="${esc(S.bpPhotoAlt(nm.s,i+1))}">`).join('')}</div>`
     :'<div class="vnone"></div>';
   $('vbody').innerHTML=`<div class="vh"><h3 id="vst">${esc(nm.n)}</h3><span class="vsub">${hw.length?`<span class="bflag" style="--cc:${hw.length>1?'var(--ink)':WC[hw[0]]}">${esc(S.homeOf(hw.map(pname).join('·')))}</span>`:''}</span></div>`

@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "check": "tsc -p ."
+    "check": "tsc -p . && node scripts/check-rules.js"
   },
   "devDependencies": {
     "typescript": "^5.9.0"

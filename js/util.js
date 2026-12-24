@@ -36,6 +36,10 @@ function toast(msg,btn='',fn=null){
 }
 /** 위쪽 안내 띠. 빈 글자면 숨긴다 @param {string} t */
 function banner(t){$('banner').textContent=t;$('banner').classList.toggle('on',!!t)}
+/** 쿠폰·이름·직관·응원팀·금연 기록 가운데 하나라도 못 불러왔는지 */
+let partFailed=false;
+/** 도장 말고 다른 기록을 못 불러왔을 때. 도장을 다 불러와도 안내 띠는 남는다 */
+function loadPartFail(){partFailed=true;banner(S.loadFailPart)}
 /** @param {string} k */
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 /** @param {string} k @param {string} v */
