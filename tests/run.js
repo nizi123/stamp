@@ -6,7 +6,7 @@ const { tmp, fileUrl, run } = require('./lib');
   const bp = tmp('bp'), cp = tmp('cp');
   require('./bpbuild').build(bp);
   require('./cpbuild').build(cp);
-  const suites = [['야구장', bp, './bpflow'], ['쿠폰', cp, './cpflow'], ['자동 지정', cp, './cpauto'], ['홈', bp, './trayflow']];
+  const suites = [['야구장', bp, './bpflow'], ['쿠폰', cp, './cpflow'], ['자동 지정', cp, './cpauto'], ['홈', bp, './trayflow'], ['실패 알림', bp, './failflow']];
   let bad = 0;
   for (const [name, dir, mod] of suites) for (const page of require(mod).make(dir)) {
     const [title, detail] = await run(fileUrl(dir, page));

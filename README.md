@@ -272,7 +272,8 @@ node scripts/deploy-rules.js    # 문법 검사 → 업로드 → 적용
 
 ```bash
 npm install          # 처음 한 번
-npm test             # 야구장, 쿠폰북, 휴대폰 주인 자동 지정, 홈 화면
+npm run check        # 타입 검사, 앱과 firestore.rules 의 허용 값(구장·구단·글자 수 등) 비교
+npm test             # 야구장, 쿠폰북, 휴대폰 주인 자동 지정, 홈 화면, 불러오기·저장 실패 알림
 npm run shots        # 이 README의 캡처 17장을 docs/screens에 다시 만들기
 npm run test:rules   # 보안 규칙 검사 (firebase login 필요)
 ```
