@@ -4,6 +4,11 @@ const { spawn, execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const ROOM = 'TestRoomAbcdefghijkLmnop'; // 가짜 방 코드
+// 장면 안의 '지금'. 시스템 시계와 상관없이 같은 결과가 나오게 고정한다. STAMP_NOW=2027-02-10T12:00 처럼 바꿀 수 있다 (로컬 시각).
+const NOW = process.env.STAMP_NOW || '2026-12-23T12:00';
+if (isNaN(new Date(NOW).getTime())) throw new Error('STAMP_NOW 를 읽지 못했어요: ' + NOW);
+// 모든 장면 맨 앞에 넣는 스크립트: new Date() 와 Date.now() 만 NOW 에서 시작해 실제 흐른 만큼 가고, 인자가 있는 new Date(...)·Date.UTC·Date.parse 는 그대로다.
+const CLOCK = `<script>(()=>{const D=Date,t0=D.now(),base=new D(${JSON.stringify(NOW)}).getTime(),now=()=>base+(D.now()-t0);window.Date=class extends D{constructor(...a){a.length?super(...a):super(now())}static now(){return now()}}})()</script>`;
 const APP = ['index.html', 'style.css', 'icon.png', 'img', 'js', 'strings']; // 앱이 실제로 읽는 것만 장면 폴더로 복사
 
 // Edge 실행 파일: EDGE 환경변수가 먼저, 없으면 Windows 기본 위치
@@ -24,7 +29,7 @@ const buildScenes = (out, scenes) => {
   const base = fs.readFileSync(path.join(out, 'index.html'), 'utf8').split('\r\n').join('\n');
   for (const [name, [head, js]] of Object.entries(scenes)) {
     let s = base.replace('<html lang="ko">', `<html lang="ko" data-theme="${name.startsWith('dark') ? 'dark' : 'light'}">`)
-      .replace('<head>', '<head>' + head)
+      .replace('<head>', '<head>' + CLOCK + head)
       .replace('</head>', '<style>*,*::before,*::after{transition:none!important;animation-duration:0s!important}.banner{display:none!important}</style></head>')
       .replace(/<script src="https:\/\/www\.gstatic[^\n]*\n<script src="https:\/\/www\.gstatic[^\n]*\n<script src="firebase-config\.js"><\/script>/, '');
     if (s.includes('firebasejs')) throw new Error('firebase still in page');
