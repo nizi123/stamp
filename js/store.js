@@ -22,7 +22,7 @@ function dbStore(col){
   col.onSnapshot(/** @param {any} s */s=>{
     clearTimeout(slow);
     items=s.docs.map(/** @param {any} x */x=>clean({...x.data(),id:x.id})).filter(/** @param {Item|null} i */i=>i!==null);
-    if(!ready){ready=true;banner('')}
+    if(!ready){ready=true;banner(partFailed?S.loadFailPart:'')}
     render();
   },()=>{clearTimeout(slow);banner(S.loadFail)});
   /** @param {Item} i */
@@ -59,5 +59,5 @@ function boot(){
   quitRef=rd.collection('meta').doc('quit');
   couponBoot(rd);
   ballBoot(rd);
-  quitRef.onSnapshot(/** @param {any} s */s=>{const q=s.exists?cleanQuit(s.data()):null;if(q){quit=q;render()}},()=>{});
+  quitRef.onSnapshot(/** @param {any} s */s=>{const q=s.exists?cleanQuit(s.data()):null;if(q){quit=q;render()}},loadPartFail);
 }

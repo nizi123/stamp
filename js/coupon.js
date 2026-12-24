@@ -109,9 +109,9 @@ function couponBoot(rd){
     return;
   }
   couponCol=rd.collection('coupons');
-  couponCol.onSnapshot(/** @param {any} s */s=>{coupons=s.docs.map(/** @param {any} x */x=>cleanCoupon({...x.data(),id:x.id})).filter(isCoupon);render()},()=>{});
+  couponCol.onSnapshot(/** @param {any} s */s=>{coupons=s.docs.map(/** @param {any} x */x=>cleanCoupon({...x.data(),id:x.id})).filter(isCoupon);render()},loadPartFail);
   namesRef=rd.collection('meta').doc('names');
-  namesRef.onSnapshot(/** @param {any} s */s=>{if(s.exists){names=cleanNames(s.data());syncWho();render()}},()=>{});
+  namesRef.onSnapshot(/** @param {any} s */s=>{if(s.exists){names=cleanNames(s.data());syncWho();render()}},loadPartFail);
 }
 /** 쿠폰 한 장 저장 (새로 만들기와 고치기 모두) @param {Coupon} c */
 function putCoupon(c){
@@ -207,7 +207,7 @@ function deleteCoupon(){
   if(!c||c.f!==me)return;
   coupons=coupons.filter(x=>x!==c);closeC();render();
   delCoupon(c.id).catch(()=>toast(S.delFail));
-  toast(S.cDeleted(c.n),S.undo,()=>{coupons.push(c);render();putCoupon(c).catch(()=>{})});
+  toast(S.cDeleted(c.n),S.undo,()=>{coupons.push(c);render();putCoupon(c).catch(()=>toast(S.saveFailNet))});
 }
 
 // 쿠폰 주기

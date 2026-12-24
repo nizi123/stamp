@@ -61,7 +61,7 @@ $('sheet').onclick=e=>{
     const it=items.find(i=>i.id===del.dataset.del);if(!it)return;
     items=items.filter(i=>i!==it);render();
     store.remove(it.id).catch(()=>toast(S.delFail));
-    toast(S.deleted(TM[it.t].n),S.undo,()=>{items.push(it);render();store.add(it).catch(()=>{})});
+    toast(S.deleted(TM[it.t].n),S.undo,()=>{items.push(it);render();store.add(it).catch(()=>toast(S.saveFail))});
   }
   if(add&&ready&&openD){
     if(full(add,openD.d.slice(0,7))){toast(fullMsg(add,openD.d.slice(0,7)));return}

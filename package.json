@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "check": "tsc -p .",
+    "check": "tsc -p . && node scripts/check-rules.js",
     "test": "node tests/run.js",
     "test:rules": "node tests/rulestest.js",
     "shots": "node scripts/shots/shots.js"

@@ -223,6 +223,7 @@ return {
   bpPhotoBusy:'사진을 줄이는 중…',
   bpPhotoFail:'이 사진은 열지 못했어요',
   bpPhotoLoad:'사진 불러오는 중',
+  bpPhotoLoadFail:'사진을 불러오지 못했어요',
   bpPhotoAlt:(p,i)=>`${p} 사진 ${i}`,
   bpGame:'경기 기록',
   bpGameNote:'안 써도 도장은 찍혀요',
@@ -269,6 +270,7 @@ return {
   delFail:'지우지 못했어요',
   slow:'기록을 불러오는 중이에요. 조금만 기다려 주세요…',
   loadFail:'기록을 불러오지 못했어요. 인터넷 연결이나 주소를 확인해 주세요.',
+  loadFailPart:'일부 기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',
   offline:'저장 서버가 아직 연결되지 않아 이 기기에만 저장돼요.',
 
   // 주소 보내기
