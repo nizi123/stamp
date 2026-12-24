@@ -186,7 +186,9 @@
 ├── package.json          타입 검사 도구 (배포에는 쓰이지 않아요)
 ├── tsconfig.json         타입 검사 설정
 ├── scripts/
-│   └── deploy-rules.js   보안 규칙 배포 스크립트
+│   ├── deploy-rules.js   보안 규칙 배포 스크립트
+│   └── shots/            README 캡처 다시 만들기
+├── tests/                동작 테스트와 보안 규칙 테스트
 └── docs/screens/         README 캡처
 ```
 
@@ -261,6 +263,22 @@ node scripts/deploy-rules.js    # 문법 검사 → 업로드 → 적용
 ```
 
 이 프로젝트에서는 `firebase deploy --only firestore:rules`가 업로드 단계에서 HTTP 400으로 실패해요. 그래서 Firebase Rules API를 직접 부르는 스크립트로 배포해요. 로그인 토큰이 만료돼 있으면 스크립트가 알아서 새로 받아요.
+
+<br>
+
+## 테스트
+
+앱을 임시 폴더에 복사해 Firebase 없이 연 다음, 헤드리스 Edge가 버튼을 순서대로 눌러 보는 테스트예요. Microsoft Edge가 필요해요. Windows 기본 위치에서 찾고, 다른 곳에 있으면 `EDGE` 환경변수에 `msedge.exe` 경로를 넣어요.
+
+```bash
+npm install          # 처음 한 번
+npm test             # 야구장, 쿠폰북, 휴대폰 주인 자동 지정, 홈 화면
+npm run shots        # 이 README의 캡처 17장을 docs/screens에 다시 만들기
+npm run test:rules   # 보안 규칙 검사 (firebase login 필요)
+```
+
+- 테스트와 캡처에 나오는 이름은 예시 이름인 하나·두리예요. `npm run shots`는 찍기 전에 문구 파일의 애칭을 비우고, 애칭이 남아 있으면 멈춰요.
+- 테스트 장면의 날짜가 2026년 12월로 맞춰져 있어서, 다른 달에 돌리면 일부 항목이 실패하고 캡처도 달라져요.
 
 <br>
 
